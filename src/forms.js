@@ -100,6 +100,18 @@ export const forms = {
       { key: "status", label: "Status", type: "select", options: ["Active", "Scheduled", "Expired", "Disabled"] },
     ],
   },
+  widgets: {
+    title: "widget key",
+    subtitle: "Issue a key, lock it to a domain and set the monthly quota.",
+    fields: [
+      { key: "name", label: "Widget", type: "select", options: ["Vehicle lookup", "DTC search", "Bosch ECU", "Rego lookup"] },
+      { key: "supplier", label: "Supplier", type: "text", placeholder: "Zen Tune", required: true },
+      { key: "key", label: "Key", type: "text", placeholder: "Leave blank to generate" },
+      { key: "domain", label: "Domain lock", type: "text", placeholder: "widgets.zentune.au" },
+      { key: "calls", label: "Monthly quota", type: "number", placeholder: "20000" },
+      { key: "status", label: "Status", type: "select", options: ["Active", "Test", "Quota", "Revoked"] },
+    ],
+  },
 };
 
 export default forms;

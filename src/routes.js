@@ -33,6 +33,8 @@ export default [
   { path: "/billing/coupons/new", component: RecordForm, props: { page: "coupons" }, meta: { title: "New coupon", kicker: "Revenue" } },
   { path: "/billing/coupons/:id/edit", component: RecordForm, props: { page: "coupons" }, meta: { title: "Edit coupon", kicker: "Revenue" } },
   { path: "/billing", component: TablePage, props: { page: "billing" }, meta: { title: "Subscriptions & billing", kicker: "Revenue" } },
+  { path: "/widgets/new", component: RecordForm, props: { page: "widgets" }, meta: { title: "Issue widget key", kicker: "Platform" } },
+  { path: "/widgets/:id/edit", component: RecordForm, props: { page: "widgets" }, meta: { title: "Widget key", kicker: "Platform" } },
   { path: "/widgets", component: TablePage, props: { page: "widgets" }, meta: { title: "Widgets", kicker: "Platform" } },
   { path: "/vehicle-data", component: TablePage, props: { page: "vehicleData" }, meta: { title: "Vehicle data", kicker: "Platform" } },
   { path: "/support", component: TablePage, props: { page: "support" }, meta: { title: "Support & jobs", kicker: "Operations" } },

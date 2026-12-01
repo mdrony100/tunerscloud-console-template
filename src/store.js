@@ -148,3 +148,8 @@ records.wallets = (allPages.wallets?.tabs?.[0]?.rows ?? []).map((row) => ({
   ...row,
   id: String(row.dealer).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
 }));
+
+records.widgets = (allPages.widgets?.tabs?.[0]?.rows ?? []).map((row, index) => ({
+  ...row,
+  id: `${String(row.name).toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${index + 1}`,
+}));

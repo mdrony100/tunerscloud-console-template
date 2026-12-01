@@ -14,6 +14,7 @@ const isTickets = computed(() => props.page === "tickets");
 const isTx = computed(() => props.page === "transactions");
 const managed = computed(() => RECORD_PAGES.includes(props.page));
 const isWallets = computed(() => props.page === "wallets");
+const isWidgets = computed(() => props.page === "widgets");
 const isCoupons = computed(() => props.page === "coupons");
 const toast = ref("");
 function flash(message) {
@@ -38,6 +39,7 @@ const billingKey = computed(() => {
 const rows = computed(() => {
   if (isTickets.value) return tickets;
   if (isWallets.value) return rowsFor("wallets");
+  if (isWidgets.value) return rowsFor("widgets");
   if (isTx.value) return rowsFor("transactions");
   if (isBilling.value && billingKey.value) return rowsFor(billingKey.value);
   if (managed.value) return rowsFor(props.page);
@@ -46,11 +48,27 @@ const rows = computed(() => {
 });
 
 const primary = computed(() => {
+  if (isWidgets.value) return { label: "Issue widget key", icon: "key", to: "/widgets/new" };
   if (isWallets.value) return { label: "Manual top-up", icon: "plus", to: "/wallets/sam-torquelab-uk?topup=1" };
   if (isTickets.value) return { label: "New ticket", icon: "plus", to: "/tickets/new" };
   if (isTx.value) return { label: "Export CSV", icon: "download", action: "export" };
   if (managed.value) return { label: `New ${forms[props.page].title}`, icon: "plus", to: `/${props.page}/new` };
   if (isCoupons.value) return { label: "New coupon", icon: "plus", to: "/billing/coupons/new" };
+  if (isWidgets.value) {
+    const key = String(row.id);
+    if (action.icon === "copy") {
+      const value = row.key && !String(row.key).includes("…") ? row.key : `wk_live_${key.slice(0, 4)}${Math.random().toString(36).slice(2, 8)}`;
+      navigator.clipboard?.writeText(value).catch(() => {});
+      flash(`${row.name} key copied: ${value}`);
+      return;
+    }
+    if (action.icon === "trash") {
+      removeRecord("widgets", key);
+      flash(`${row.name} key revoked for ${row.supplier}.`);
+      return;
+    }
+    return router.push(`/widgets/${key}/edit`);
+  }
   if (isWallets.value) {
     const key = String(row.id);
     if (action.icon === "trash") {
@@ -100,6 +118,21 @@ function onAction({ row, action }) {
     else if (action.icon === "pencil") router.push(`/tickets/${id}/edit`);
     else if (action.icon === "trash") removeTicket(id);
     return;
+  }
+  if (isWidgets.value) {
+    const key = String(row.id);
+    if (action.icon === "copy") {
+      const value = row.key && !String(row.key).includes("…") ? row.key : `wk_live_${key.slice(0, 4)}${Math.random().toString(36).slice(2, 8)}`;
+      navigator.clipboard?.writeText(value).catch(() => {});
+      flash(`${row.name} key copied: ${value}`);
+      return;
+    }
+    if (action.icon === "trash") {
+      removeRecord("widgets", key);
+      flash(`${row.name} key revoked for ${row.supplier}.`);
+      return;
+    }
+    return router.push(`/widgets/${key}/edit`);
   }
   if (isWallets.value) {
     const key = String(row.id);
