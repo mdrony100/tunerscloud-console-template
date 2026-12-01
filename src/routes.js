@@ -14,6 +14,7 @@ import VehicleTree from "./pages/VehicleTree.vue";
 import FlagForm from "./pages/FlagForm.vue";
 import ServiceForm from "./pages/ServiceForm.vue";
 import AnnouncementForm from "./pages/AnnouncementForm.vue";
+import LocalisationForm from "./pages/LocalisationForm.vue";
 import AnnouncementView from "./pages/AnnouncementView.vue";
 import FlagView from "./pages/FlagView.vue";
 import VehicleLevelForm from "./pages/VehicleLevelForm.vue";
@@ -97,6 +98,9 @@ export default [
   { path: "/security", component: PanelPage, props: { page: "security" }, meta: { title: "Security", kicker: "System" } },
   { path: "/integrations", component: PanelPage, props: { page: "integrations" }, meta: { title: "API & integrations", kicker: "Platform" } },
   { path: "/legal", component: TablePage, props: { page: "legal" }, meta: { title: "Legal & pages", kicker: "System" } },
+  { path: "/localisation/currency/:id/edit", component: LocalisationForm, props: { kind: "currency" }, meta: { title: "Edit currency", kicker: "System" } },
+  { path: "/localisation/language/:id/edit", component: LocalisationForm, props: { kind: "language" }, meta: { title: "Edit language", kicker: "System" } },
+  { path: "/localisation/tax/:id/edit", component: LocalisationForm, props: { kind: "tax" }, meta: { title: "Edit tax rule", kicker: "System" } },
   { path: "/localisation", component: TablePage, props: { page: "localisation" }, meta: { title: "Languages & currencies", kicker: "System" } },
   { path: "/flags/new", component: FlagForm, meta: { title: "New flag", kicker: "Platform" } },
   { path: "/flags/:id", component: FlagView, meta: { title: "Feature flag", kicker: "Platform" } },

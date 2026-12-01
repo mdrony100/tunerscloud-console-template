@@ -19,6 +19,7 @@ const isVehicles = computed(() => props.page === "vehicleData");
 const isFlags = computed(() => props.page === "flags");
 const isCatalogue = computed(() => props.page === "catalogue");
 const isAnnouncements = computed(() => props.page === "announcements");
+const isLocalisation = computed(() => props.page === "localisation");
 const isCoupons = computed(() => props.page === "coupons");
 const toast = ref("");
 function flash(message) {
@@ -48,6 +49,7 @@ const rows = computed(() => {
   if (isFlags.value) return active.value === 0 ? rowsFor("flags") : config.value.tabs[active.value].rows;
   if (isCatalogue.value) return active.value === 0 ? rowsFor("services") : rowsFor("packages");
   if (isAnnouncements.value) return active.value === 0 ? rowsFor("announcements") : rowsFor("changelog");
+  if (isLocalisation.value) return [rowsFor("currencies"), rowsFor("languages"), rowsFor("taxRules")][active.value] ?? [];
   if (isTx.value) return rowsFor("transactions");
   if (isBilling.value && billingKey.value) return rowsFor(billingKey.value);
   if (managed.value) return rowsFor(props.page);
@@ -70,16 +72,6 @@ const primary = computed(() => {
   if (isTx.value) return { label: "Export CSV", icon: "download", action: "export" };
   if (managed.value) return { label: `New ${forms[props.page].title}`, icon: "plus", to: `/${props.page}/new` };
   if (isCoupons.value) return { label: "New coupon", icon: "plus", to: "/billing/coupons/new" };
-  if (isAnnouncements.value) {
-    const key = String(row.id);
-    const store = active.value === 0 ? "announcements" : "changelog";
-    const base = active.value === 0 ? "/announcements" : "/announcements/changelog";
-    if (action.icon === "pencil") return router.push(`${base}/${key}/edit`);
-    if (action.icon === "eye") return router.push(`${base}/${key}`);
-    saveRecord(store, key, { status: "Withdrawn" });
-    flash(`${row.title} withdrawn.`);
-    return;
-  }
   if (isCatalogue.value) {
     const key = String(row.id);
     const store = active.value === 0 ? "services" : "packages";
@@ -181,6 +173,23 @@ function onAction({ row, action }) {
     if (action.icon === "eye") router.push(`/tickets/${id}`);
     else if (action.icon === "pencil") router.push(`/tickets/${id}/edit`);
     else if (action.icon === "trash") removeTicket(id);
+    return;
+  }
+  if (isLocalisation.value) {
+    const key = String(row.id);
+    const store = ["currencies", "languages", "taxRules"][active.value];
+    const slug = ["currency", "language", "tax"][active.value];
+    if (action.icon === "pencil") return router.push(`/localisation/${slug}/${key}/edit`);
+    if (action.icon === "download") return exportCsv();
+    if (active.value === 0) {
+      saveRecord("currencies", key, {
+        rate: Number((Number(row.rate) * (1 + (Math.random() - 0.5) / 100)).toFixed(4)),
+        updated: "just now",
+      });
+      flash(`${row.code} rate synced from the provider.`);
+      return;
+    }
+    flash(active.value === 1 ? `${row.language} translation re-checked.` : `${row.country} tax rule validated.`);
     return;
   }
   if (isAnnouncements.value) {

@@ -189,3 +189,7 @@ records.changelog = (allPages.announcements?.tabs?.[1]?.rows ?? []).map((row) =>
   id: row.title,
   body: "Included in this release.",
 }));
+
+records.currencies = (allPages.localisation?.tabs?.[0]?.rows ?? []).map((row) => ({ ...row, id: row.code, autoUpdate: true }));
+records.languages = (allPages.localisation?.tabs?.[1]?.rows ?? []).map((row) => ({ ...row, id: row.language }));
+records.taxRules = (allPages.localisation?.tabs?.[2]?.rows ?? []).map((row) => ({ ...row, id: row.country }));
