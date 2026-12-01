@@ -18,6 +18,7 @@ const isWidgets = computed(() => props.page === "widgets");
 const isVehicles = computed(() => props.page === "vehicleData");
 const isFlags = computed(() => props.page === "flags");
 const isCatalogue = computed(() => props.page === "catalogue");
+const isAnnouncements = computed(() => props.page === "announcements");
 const isCoupons = computed(() => props.page === "coupons");
 const toast = ref("");
 function flash(message) {
@@ -46,6 +47,7 @@ const rows = computed(() => {
   if (isVehicles.value) return active.value === 0 ? rowsFor("vehicles") : config.value.tabs[active.value].rows;
   if (isFlags.value) return active.value === 0 ? rowsFor("flags") : config.value.tabs[active.value].rows;
   if (isCatalogue.value) return active.value === 0 ? rowsFor("services") : rowsFor("packages");
+  if (isAnnouncements.value) return active.value === 0 ? rowsFor("announcements") : rowsFor("changelog");
   if (isTx.value) return rowsFor("transactions");
   if (isBilling.value && billingKey.value) return rowsFor(billingKey.value);
   if (managed.value) return rowsFor(props.page);
@@ -59,12 +61,25 @@ const primary = computed(() => {
   if (isCatalogue.value) return active.value === 0
     ? { label: "New service", icon: "plus", to: "/catalogue/services/new" }
     : { label: "New package", icon: "plus", to: "/catalogue/packages/new" };
+  if (isAnnouncements.value) return active.value === 0
+    ? { label: "New announcement", icon: "plus", to: "/announcements/new" }
+    : { label: "New changelog entry", icon: "plus", to: "/announcements/changelog/new" };
   if (isWidgets.value) return { label: "Issue widget key", icon: "key", to: "/widgets/new" };
   if (isWallets.value) return { label: "Manual top-up", icon: "plus", to: "/wallets/sam-torquelab-uk?topup=1" };
   if (isTickets.value) return { label: "New ticket", icon: "plus", to: "/tickets/new" };
   if (isTx.value) return { label: "Export CSV", icon: "download", action: "export" };
   if (managed.value) return { label: `New ${forms[props.page].title}`, icon: "plus", to: `/${props.page}/new` };
   if (isCoupons.value) return { label: "New coupon", icon: "plus", to: "/billing/coupons/new" };
+  if (isAnnouncements.value) {
+    const key = String(row.id);
+    const store = active.value === 0 ? "announcements" : "changelog";
+    const base = active.value === 0 ? "/announcements" : "/announcements/changelog";
+    if (action.icon === "pencil") return router.push(`${base}/${key}/edit`);
+    if (action.icon === "eye") return router.push(`${base}/${key}`);
+    saveRecord(store, key, { status: "Withdrawn" });
+    flash(`${row.title} withdrawn.`);
+    return;
+  }
   if (isCatalogue.value) {
     const key = String(row.id);
     const store = active.value === 0 ? "services" : "packages";
@@ -166,6 +181,16 @@ function onAction({ row, action }) {
     if (action.icon === "eye") router.push(`/tickets/${id}`);
     else if (action.icon === "pencil") router.push(`/tickets/${id}/edit`);
     else if (action.icon === "trash") removeTicket(id);
+    return;
+  }
+  if (isAnnouncements.value) {
+    const key = String(row.id);
+    const store = active.value === 0 ? "announcements" : "changelog";
+    const base = active.value === 0 ? "/announcements" : "/announcements/changelog";
+    if (action.icon === "pencil") return router.push(`${base}/${key}/edit`);
+    if (action.icon === "eye") return router.push(`${base}/${key}`);
+    saveRecord(store, key, { status: "Withdrawn" });
+    flash(`${row.title} withdrawn.`);
     return;
   }
   if (isCatalogue.value) {

@@ -178,3 +178,14 @@ records.flags = (allPages.flags?.tabs?.[0]?.rows ?? []).map((row) => ({
 
 records.services = (allPages.catalogue?.tabs?.[0]?.rows ?? []).map((row) => ({ ...row, id: row.service }));
 records.packages = (allPages.catalogue?.tabs?.[1]?.rows ?? []).map((row) => ({ ...row, id: row.pack }));
+
+records.announcements = (allPages.announcements?.tabs?.[0]?.rows ?? []).map((row) => ({
+  ...row,
+  id: row.title,
+  body: "Rolled out from the super admin console.",
+}));
+records.changelog = (allPages.announcements?.tabs?.[1]?.rows ?? []).map((row) => ({
+  ...row,
+  id: row.title,
+  body: "Included in this release.",
+}));

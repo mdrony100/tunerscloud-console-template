@@ -13,6 +13,8 @@ import VehicleForm from "./pages/VehicleForm.vue";
 import VehicleTree from "./pages/VehicleTree.vue";
 import FlagForm from "./pages/FlagForm.vue";
 import ServiceForm from "./pages/ServiceForm.vue";
+import AnnouncementForm from "./pages/AnnouncementForm.vue";
+import AnnouncementView from "./pages/AnnouncementView.vue";
 import FlagView from "./pages/FlagView.vue";
 import VehicleLevelForm from "./pages/VehicleLevelForm.vue";
 import VehicleView from "./pages/VehicleView.vue";
@@ -65,6 +67,12 @@ export default [
   { path: "/transactions/:ref", component: TransactionView, meta: { title: "Transaction", kicker: "Billing" } },
   { path: "/transactions", component: TablePage, props: { page: "transactions" }, meta: { title: "Transactions", kicker: "Billing" } },
   { path: "/coupons", component: TablePage, props: { page: "coupons" }, meta: { title: "Coupons & promotions", kicker: "Billing" } },
+  { path: "/announcements/changelog/new", component: AnnouncementForm, props: { kind: "changelog" }, meta: { title: "New changelog entry", kicker: "Messaging" } },
+  { path: "/announcements/changelog/:id", component: AnnouncementView, props: { kind: "changelog" }, meta: { title: "Changelog entry", kicker: "Messaging" } },
+  { path: "/announcements/changelog/:id/edit", component: AnnouncementForm, props: { kind: "changelog" }, meta: { title: "Edit changelog entry", kicker: "Messaging" } },
+  { path: "/announcements/new", component: AnnouncementForm, meta: { title: "New announcement", kicker: "Messaging" } },
+  { path: "/announcements/:id", component: AnnouncementView, meta: { title: "Announcement", kicker: "Messaging" } },
+  { path: "/announcements/:id/edit", component: AnnouncementForm, meta: { title: "Edit announcement", kicker: "Messaging" } },
   { path: "/announcements", component: TablePage, props: { page: "announcements" }, meta: { title: "Announcements", kicker: "Messaging" } },
   { path: "/backups", component: TablePage, props: { page: "backups" }, meta: { title: "Backups & logs", kicker: "System" } },
   { path: "/tickets/new", component: TicketForm, meta: { title: "New ticket", kicker: "Suppliers" } },
