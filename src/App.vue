@@ -177,11 +177,11 @@ onBeforeUnmount(() => {
           <Icon name="menu" :size="20" />
         </button>
         <RouterLink to="/dashboard" class="min-w-0" title="TunersCloud" aria-label="TunersCloud home">
-          <img :src="`${base}brand/logo-on-dark-white.png`" alt="TunersCloud" class="h-8 w-auto max-w-[13.5rem] object-contain object-left">
+          <img :src="`${base}brand/logo-on-dark-white.png`" alt="TunersCloud" class="h-8 w-auto max-w-[5.75rem] object-contain object-left sm:max-w-[11rem] lg:max-w-[13.5rem]">
         </RouterLink>
       </div>
 
-      <label class="relative ml-auto min-w-0 flex-1 md:max-w-xs lg:ml-2 lg:max-w-sm">
+      <label class="relative ml-1 w-28 min-w-0 shrink sm:ml-2 sm:w-56 lg:w-72">
         <span class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-white/50"><Icon name="search" :size="15" /></span>
         <input
           v-model="query"
@@ -215,12 +215,23 @@ onBeforeUnmount(() => {
         </div>
       </label>
 
-      <div class="relative">
+      <div class="relative ml-auto flex shrink-0 items-center">
         <button class="relative rounded p-1.5 hover:bg-white/10" type="button" title="Notifications" aria-label="Notifications" :aria-expanded="menu === 'alerts'" @click="toggle('alerts')">
           <Icon name="bell" :size="19" />
           <span v-if="unreadCount" class="absolute -right-0.5 -top-0.5 rounded-full bg-brand px-1 text-[10px] font-bold text-white">{{ unreadCount }}</span>
         </button>
-        <div v-if="menu === 'alerts'" class="absolute right-0 top-full z-50 mt-1 w-80 rounded-md border border-white/10 bg-[#171c24] shadow-xl">
+        <button class="rounded p-1.5 hover:bg-white/10" type="button" title="Settings" aria-label="Settings" :aria-expanded="menu === 'help'" @click="toggle('help')">
+          <Icon name="settings" :size="19" />
+        </button>
+        <button class="flex items-center gap-2 rounded py-1 pl-1 pr-1 hover:bg-white/10" type="button" title="Account menu" aria-label="Account menu for Rony Mia" :aria-expanded="menu === 'account'" @click="toggle('account')">
+          <img :src="`${base}brand/icon.png`" alt="" class="h-8 w-8 rounded-full bg-brand object-contain p-0.5">
+          <span class="hidden leading-tight sm:block text-left">
+            <span class="block text-sm font-semibold">Rony Mia</span>
+            <span class="block text-[11px] text-white/60">Owner</span>
+          </span>
+          <Icon name="chevron" :size="14" class="text-white/60" />
+        </button>
+        <div v-if="menu === 'alerts'" class="absolute right-0 top-full z-50 mt-1 w-80 max-w-[calc(100vw-1.5rem)] rounded-md border border-white/10 bg-[#171c24] shadow-xl">
           <div class="flex items-center justify-between border-b border-white/10 px-3 py-2">
             <p class="text-sm font-semibold text-white">Notifications</p>
             <button class="text-xs font-semibold text-white underline" type="button" @click="markAllRead">Mark all read</button>
@@ -241,28 +252,11 @@ onBeforeUnmount(() => {
             <RouterLink to="/support" class="text-sm font-semibold text-white underline" @click="closeMenus">View all</RouterLink>
           </div>
         </div>
-      </div>
-
-      <div class="relative">
-        <button class="rounded p-1.5 hover:bg-white/10" type="button" title="Settings" aria-label="Settings" :aria-expanded="menu === 'help'" @click="toggle('help')">
-          <Icon name="settings" :size="19" />
-        </button>
-        <div v-if="menu === 'help'" class="absolute right-0 top-full z-50 mt-1 w-48 rounded-md border border-white/10 bg-[#171c24] py-1 text-sm shadow-xl">
+        <div v-if="menu === 'help'" class="absolute right-0 top-full z-50 mt-1 w-48 max-w-[calc(100vw-1.5rem)] rounded-md border border-white/10 bg-[#171c24] py-1 text-sm shadow-xl">
           <RouterLink to="/settings" class="block px-3 py-2 text-white hover:bg-white/10" @click="closeMenus">Settings</RouterLink>
           <button class="block w-full px-3 py-2 text-left text-white hover:bg-white/10" type="button" @click="closeMenus(); flash('Help docs are not connected in this template.')">Help</button>
         </div>
-      </div>
-
-      <div class="relative">
-        <button class="flex items-center gap-2 rounded py-1 pl-1 pr-1 hover:bg-white/10" type="button" title="Account menu" aria-label="Account menu for Rony Mia" :aria-expanded="menu === 'account'" @click="toggle('account')">
-          <img :src="`${base}brand/icon.png`" alt="" class="h-8 w-8 rounded-full bg-brand object-contain p-0.5">
-          <span class="hidden leading-tight sm:block text-left">
-            <span class="block text-sm font-semibold">Rony Mia</span>
-            <span class="block text-[11px] text-white/60">Owner</span>
-          </span>
-          <Icon name="chevron" :size="14" class="text-white/60" />
-        </button>
-        <div v-if="menu === 'account'" class="absolute right-0 top-full z-50 mt-1 w-48 rounded-md border border-white/10 bg-[#171c24] py-1 text-sm shadow-xl">
+        <div v-if="menu === 'account'" class="absolute right-0 top-full z-50 mt-1 w-48 max-w-[calc(100vw-1.5rem)] rounded-md border border-white/10 bg-[#171c24] py-1 text-sm shadow-xl">
           <RouterLink to="/profile" class="block px-3 py-2 text-white hover:bg-white/10" @click="closeMenus">Profile</RouterLink>
           <RouterLink to="/settings" class="block px-3 py-2 text-white hover:bg-white/10" @click="closeMenus">Settings</RouterLink>
           <RouterLink to="/settings?tab=staff" class="block px-3 py-2 text-white hover:bg-white/10" @click="closeMenus">Staff & roles</RouterLink>
