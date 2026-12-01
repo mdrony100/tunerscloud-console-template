@@ -2,3 +2,4 @@ node_modules/
 dist/
 shot-*.png
 .DS_Store
+gh-pages-build/
