@@ -153,3 +153,8 @@ records.widgets = (allPages.widgets?.tabs?.[0]?.rows ?? []).map((row, index) => 
   ...row,
   id: `${String(row.name).toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${index + 1}`,
 }));
+
+records.vehicles = (allPages.vehicleData?.tabs?.[0]?.rows ?? []).map((row) => ({
+  ...row,
+  id: String(row.make).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+}));

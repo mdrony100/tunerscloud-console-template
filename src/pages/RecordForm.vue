@@ -5,7 +5,8 @@ import Icon from "../components/Icon.vue";
 import forms from "../forms.js";
 import { findRecord, saveRecord } from "../store.js";
 
-const props = defineProps({ page: { type: String, required: true } });
+const props = defineProps({ page: { type: String, required: true }, base: { type: String, default: "" } });
+const basePath = computed(() => props.base || `/${props.page}`);
 const route = useRoute();
 const router = useRouter();
 
@@ -35,11 +36,11 @@ function save() {
   const payload = { ...form };
   if (payload.updated !== undefined || true) payload.updated = "just now";
   const id = saveRecord(props.page, editing.value ? route.params.id : null, payload);
-  router.push({ path: `/${props.page}`, query: { saved: id } });
+  router.push({ path: basePath.value, query: { saved: id } });
 }
 
 function cancel() {
-  router.push(`/${props.page}`);
+  router.push(basePath.value);
 }
 </script>
 

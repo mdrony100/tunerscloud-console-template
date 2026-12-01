@@ -112,6 +112,18 @@ export const forms = {
       { key: "status", label: "Status", type: "select", options: ["Active", "Test", "Quota", "Revoked"] },
     ],
   },
+  vehicles: {
+    title: "make",
+    subtitle: "Add or change a make in the master vehicle catalogue.",
+    fields: [
+      { key: "make", label: "Make", type: "text", placeholder: "BMW", required: true },
+      { key: "models", label: "Models", type: "number", placeholder: "128" },
+      { key: "engines", label: "Engines", type: "number", placeholder: "412" },
+      { key: "stages", label: "Stages", type: "number", placeholder: "1088" },
+      { key: "status", label: "Source", type: "select", options: ["Licensed", "Example", "Draft", "Archived"] },
+      { key: "notes", label: "Notes", type: "textarea", placeholder: "Where the data came from and what still needs checking." },
+    ],
+  },
 };
 
 export default forms;
