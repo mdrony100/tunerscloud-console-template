@@ -135,3 +135,6 @@ export function removeRecord(key, id) {
   const index = list.findIndex((row) => String(row.id) === String(id));
   if (index >= 0) list.splice(index, 1);
 }
+
+records.subscriptions = (allPages.billing?.tabs?.[0]?.rows ?? []).map((row, index) => ({ ...row, id: `sub-${index + 1}` }));
+records.coupons = (allPages.coupons?.tabs?.[0]?.rows ?? []).map((row, index) => ({ ...row, id: row.code ?? `coupon-${index + 1}` }));

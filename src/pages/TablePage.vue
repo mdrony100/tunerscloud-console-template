@@ -33,6 +33,15 @@ function onAction({ row, action }) {
     else if (action.icon === "trash") removeTicket(id);
     return;
   }
+  if (isBilling.value) {
+    if (billingKey.value) {
+      if (action.tone === "danger") return removeRecord(billingKey.value, row.id);
+      return router.push(`/billing/${billingKey.value}/${encodeURIComponent(row.id)}/edit`);
+    }
+    if (active.value === 1 && row.number) return router.push(`/invoices/${row.number}`);
+    if (active.value === 2) return saveRecord("subscriptions", row.id, { status: "Retrying" });
+    return;
+  }
   if (!managed.value) return;
   if (props.page === "invoices") {
     if (action.icon === "trash") return removeRecord("invoices", id);

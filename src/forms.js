@@ -76,6 +76,30 @@ export const forms = {
       { key: "notes", label: "Notes", type: "textarea", placeholder: "Visible on the PDF." },
     ],
   },
+  subscriptions: {
+    title: "subscription",
+    subtitle: "Stripe subscription, plan and renewal.",
+    fields: [
+      { key: "supplier", label: "Supplier", type: "text", placeholder: "Zen Tune", required: true },
+      { key: "plan", label: "Plan", type: "select", options: ["Starter", "Workshop", "Group", "Enterprise"] },
+      { key: "status", label: "Status", type: "select", options: ["Active", "Trial", "Past due", "Cancelled"] },
+      { key: "amount", label: "Amount", type: "text", placeholder: "A$199.00" },
+      { key: "renews", label: "Renews", type: "date" },
+      { key: "notes", label: "Notes", type: "textarea", placeholder: "Payment method, discounts, anything finance needs." },
+    ],
+  },
+  coupons: {
+    title: "coupon",
+    subtitle: "Discount code, trial extension or launch offer.",
+    fields: [
+      { key: "code", label: "Code", type: "text", placeholder: "LAUNCH20", required: true },
+      { key: "kind", label: "Type", type: "select", options: ["Percent off", "Fixed off", "Free trial", "Referral credit"] },
+      { key: "value", label: "Value", type: "text", placeholder: "20% or A$20.00" },
+      { key: "uses", label: "Redemptions", type: "number", placeholder: "0" },
+      { key: "expires", label: "Expires", type: "date" },
+      { key: "status", label: "Status", type: "select", options: ["Active", "Scheduled", "Expired", "Disabled"] },
+    ],
+  },
 };
 
 export default forms;
