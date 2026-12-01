@@ -50,7 +50,7 @@ const rows = computed(() => {
 });
 
 const primary = computed(() => {
-  if (isVehicles.value) return { label: "New make", icon: "plus", to: "/vehicle-data/new" };
+  if (isVehicles.value) return { label: "New vehicle", icon: "plus", to: "/vehicle-data/new" };
   if (isWidgets.value) return { label: "Issue widget key", icon: "key", to: "/widgets/new" };
   if (isWallets.value) return { label: "Manual top-up", icon: "plus", to: "/wallets/sam-torquelab-uk?topup=1" };
   if (isTickets.value) return { label: "New ticket", icon: "plus", to: "/tickets/new" };
@@ -61,7 +61,7 @@ const primary = computed(() => {
     const key = String(row.id);
     if (action.icon === "trash") {
       removeRecord("vehicles", key);
-      flash(`${row.make} archived.`);
+      flash(`${row.make} ${row.model} archived.`);
       return;
     }
     if (action.icon === "pencil") return router.push(`/vehicle-data/${key}/edit`);
@@ -136,7 +136,7 @@ function onAction({ row, action }) {
     const key = String(row.id);
     if (action.icon === "trash") {
       removeRecord("vehicles", key);
-      flash(`${row.make} archived.`);
+      flash(`${row.make} ${row.model} archived.`);
       return;
     }
     if (action.icon === "pencil") return router.push(`/vehicle-data/${key}/edit`);

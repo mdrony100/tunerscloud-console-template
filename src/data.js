@@ -239,10 +239,12 @@ export const pages = {
       {
         label: "Catalogue",
         columns: [
-          { key: "make", label: "Make" },
-          { key: "models", label: "Models", type: "num" },
-          { key: "engines", label: "Engines", type: "num" },
-          { key: "stages", label: "Stages", type: "num" },
+          { key: "make", label: "Vehicle", type: "sub", sub: "model" },
+          { key: "year", label: "Year / generation" },
+          { key: "engine", label: "Engine" },
+          { key: "power", label: "Power", type: "num" },
+          { key: "torque", label: "Torque", type: "num" },
+          { key: "gainPower", label: "Gain", type: "num" },
           { key: "status", label: "Source", type: "status" },
         ],
         rows: [

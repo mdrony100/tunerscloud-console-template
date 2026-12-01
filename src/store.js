@@ -100,6 +100,7 @@ export const staff = ["Rony Mia", "Zen El-Kabbout", "Ash Patel"];
 
 import { reactive as reactiveRecords } from "vue";
 import { all as allPages } from "./registry.js";
+import { flatten } from "./vehicle-catalogue.js";
 
 export const RECORD_PAGES = ["suppliers", "dealers", "leads", "onboarding", "changelog", "invoices"];
 export const records = reactiveRecords({});
@@ -157,4 +158,9 @@ records.widgets = (allPages.widgets?.tabs?.[0]?.rows ?? []).map((row, index) => 
 records.vehicles = (allPages.vehicleData?.tabs?.[0]?.rows ?? []).map((row) => ({
   ...row,
   id: String(row.make).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+}));
+
+records.vehicles = flatten().map((row) => ({
+  ...row,
+  id: `${row.make}-${row.model}-${row.year}-${row.engine}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
 }));

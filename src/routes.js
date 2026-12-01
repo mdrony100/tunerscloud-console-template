@@ -9,6 +9,7 @@ import RecordForm from "./pages/RecordForm.vue";
 import Gateways from "./pages/Gateways.vue";
 import TransactionView from "./pages/TransactionView.vue";
 import WalletView from "./pages/WalletView.vue";
+import VehicleForm from "./pages/VehicleForm.vue";
 import VehicleView from "./pages/VehicleView.vue";
 import InvoiceView from "./pages/InvoiceView.vue";
 
@@ -37,9 +38,9 @@ export default [
   { path: "/widgets/new", component: RecordForm, props: { page: "widgets" }, meta: { title: "Issue widget key", kicker: "Platform" } },
   { path: "/widgets/:id/edit", component: RecordForm, props: { page: "widgets" }, meta: { title: "Widget key", kicker: "Platform" } },
   { path: "/widgets", component: TablePage, props: { page: "widgets" }, meta: { title: "Widgets", kicker: "Platform" } },
-  { path: "/vehicle-data/new", component: RecordForm, props: { page: "vehicles", base: "/vehicle-data" }, meta: { title: "New make", kicker: "Platform" } },
+  { path: "/vehicle-data/new", component: VehicleForm, props: { page: "vehicles" }, meta: { title: "New make", kicker: "Platform" } },
   { path: "/vehicle-data/:id", component: VehicleView, meta: { title: "Vehicle data", kicker: "Platform" } },
-  { path: "/vehicle-data/:id/edit", component: RecordForm, props: { page: "vehicles", base: "/vehicle-data" }, meta: { title: "Edit make", kicker: "Platform" } },
+  { path: "/vehicle-data/:id/edit", component: VehicleForm, props: { page: "vehicles" }, meta: { title: "Edit make", kicker: "Platform" } },
   { path: "/vehicle-data", component: TablePage, props: { page: "vehicleData" }, meta: { title: "Vehicle data", kicker: "Platform" } },
   { path: "/support", component: TablePage, props: { page: "support" }, meta: { title: "Support & jobs", kicker: "Operations" } },
 
