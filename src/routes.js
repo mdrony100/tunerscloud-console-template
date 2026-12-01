@@ -6,6 +6,7 @@ import TicketView from "./pages/TicketView.vue";
 import Plans from "./pages/Plans.vue";
 import Settings from "./pages/Settings.vue";
 import RecordForm from "./pages/RecordForm.vue";
+import Gateways from "./pages/Gateways.vue";
 import InvoiceView from "./pages/InvoiceView.vue";
 
 export default [
@@ -46,7 +47,7 @@ export default [
   { path: "/tickets/:id/edit", component: TicketForm, meta: { title: "Edit ticket", kicker: "Suppliers" } },
   { path: "/tickets/:id", component: TicketView, meta: { title: "Ticket", kicker: "Suppliers" } },
   { path: "/tickets", component: TablePage, props: { page: "tickets" }, meta: { title: "Support tickets", kicker: "Suppliers" } },
-  { path: "/gateways", component: PanelPage, props: { page: "gateways" }, meta: { title: "Payment gateways", kicker: "Billing" } },
+  { path: "/gateways", component: Gateways, meta: { title: "Payment gateways", kicker: "Billing" } },
   { path: "/email", component: PanelPage, props: { page: "email" }, meta: { title: "Email settings", kicker: "Messaging" } },
   { path: "/sms", component: PanelPage, props: { page: "sms" }, meta: { title: "SMS & notifications", kicker: "Messaging" } },
   { path: "/health", component: PanelPage, props: { page: "health" }, meta: { title: "Server & health", kicker: "System" } },
