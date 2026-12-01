@@ -20,6 +20,7 @@ const isFlags = computed(() => props.page === "flags");
 const isCatalogue = computed(() => props.page === "catalogue");
 const isAnnouncements = computed(() => props.page === "announcements");
 const isLocalisation = computed(() => props.page === "localisation");
+const isLegal = computed(() => props.page === "legal");
 const isCoupons = computed(() => props.page === "coupons");
 const toast = ref("");
 function flash(message) {
@@ -50,6 +51,7 @@ const rows = computed(() => {
   if (isCatalogue.value) return active.value === 0 ? rowsFor("services") : rowsFor("packages");
   if (isAnnouncements.value) return active.value === 0 ? rowsFor("announcements") : rowsFor("changelog");
   if (isLocalisation.value) return [rowsFor("currencies"), rowsFor("languages"), rowsFor("taxRules")][active.value] ?? [];
+  if (isLegal.value) return active.value === 0 ? rowsFor("policies") : rowsFor("gdpr");
   if (isTx.value) return rowsFor("transactions");
   if (isBilling.value && billingKey.value) return rowsFor(billingKey.value);
   if (managed.value) return rowsFor(props.page);
@@ -66,6 +68,9 @@ const primary = computed(() => {
   if (isAnnouncements.value) return active.value === 0
     ? { label: "New announcement", icon: "plus", to: "/announcements/new" }
     : { label: "New changelog entry", icon: "plus", to: "/announcements/changelog/new" };
+  if (isLegal.value) return active.value === 0
+    ? { label: "New version", icon: "plus", to: "/legal/policies/new" }
+    : { label: "New request", icon: "plus", to: "/legal/gdpr/new" };
   if (isWidgets.value) return { label: "Issue widget key", icon: "key", to: "/widgets/new" };
   if (isWallets.value) return { label: "Manual top-up", icon: "plus", to: "/wallets/sam-torquelab-uk?topup=1" };
   if (isTickets.value) return { label: "New ticket", icon: "plus", to: "/tickets/new" };
@@ -174,6 +179,14 @@ function onAction({ row, action }) {
     else if (action.icon === "pencil") router.push(`/tickets/${id}/edit`);
     else if (action.icon === "trash") removeTicket(id);
     return;
+  }
+  if (isLegal.value) {
+    const key = String(row.id);
+    const store = active.value === 0 ? "policies" : "gdpr";
+    const base = active.value === 0 ? "/legal/policies" : "/legal/gdpr";
+    if (action.icon === "pencil") return router.push(`${base}/${key}/edit`);
+    if (action.icon === "eye") return router.push(`${base}/${key}`);
+    return router.push({ path: `${base}/${key}`, query: { download: "1" } });
   }
   if (isLocalisation.value) {
     const key = String(row.id);

@@ -193,3 +193,10 @@ records.changelog = (allPages.announcements?.tabs?.[1]?.rows ?? []).map((row) =>
 records.currencies = (allPages.localisation?.tabs?.[0]?.rows ?? []).map((row) => ({ ...row, id: row.code, autoUpdate: true }));
 records.languages = (allPages.localisation?.tabs?.[1]?.rows ?? []).map((row) => ({ ...row, id: row.language }));
 records.taxRules = (allPages.localisation?.tabs?.[2]?.rows ?? []).map((row) => ({ ...row, id: row.country }));
+
+records.policies = (allPages.legal?.tabs?.[0]?.rows ?? []).map((row) => ({
+  ...row,
+  id: `${row.page}-${row.version}`,
+  body: `${row.page} (${row.version}). Published from the super admin console.`,
+}));
+records.gdpr = (allPages.legal?.tabs?.[1]?.rows ?? []).map((row) => ({ ...row, id: row.who }));

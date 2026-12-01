@@ -15,6 +15,8 @@ import FlagForm from "./pages/FlagForm.vue";
 import ServiceForm from "./pages/ServiceForm.vue";
 import AnnouncementForm from "./pages/AnnouncementForm.vue";
 import LocalisationForm from "./pages/LocalisationForm.vue";
+import LegalForm from "./pages/LegalForm.vue";
+import LegalView from "./pages/LegalView.vue";
 import AnnouncementView from "./pages/AnnouncementView.vue";
 import FlagView from "./pages/FlagView.vue";
 import VehicleLevelForm from "./pages/VehicleLevelForm.vue";
@@ -97,6 +99,12 @@ export default [
   { path: "/wallets", component: TablePage, props: { page: "wallets" }, meta: { title: "Credits & wallets", kicker: "Billing" } },
   { path: "/security", component: PanelPage, props: { page: "security" }, meta: { title: "Security", kicker: "System" } },
   { path: "/integrations", component: PanelPage, props: { page: "integrations" }, meta: { title: "API & integrations", kicker: "Platform" } },
+  { path: "/legal/policies/new", component: LegalForm, meta: { title: "New policy version", kicker: "System" } },
+  { path: "/legal/policies/:id", component: LegalView, meta: { title: "Policy", kicker: "System" } },
+  { path: "/legal/policies/:id/edit", component: LegalForm, meta: { title: "Edit policy", kicker: "System" } },
+  { path: "/legal/gdpr/new", component: LegalForm, props: { kind: "gdpr" }, meta: { title: "New GDPR request", kicker: "System" } },
+  { path: "/legal/gdpr/:id", component: LegalView, props: { kind: "gdpr" }, meta: { title: "GDPR request", kicker: "System" } },
+  { path: "/legal/gdpr/:id/edit", component: LegalForm, props: { kind: "gdpr" }, meta: { title: "Edit GDPR request", kicker: "System" } },
   { path: "/legal", component: TablePage, props: { page: "legal" }, meta: { title: "Legal & pages", kicker: "System" } },
   { path: "/localisation/currency/:id/edit", component: LocalisationForm, props: { kind: "currency" }, meta: { title: "Edit currency", kicker: "System" } },
   { path: "/localisation/language/:id/edit", component: LocalisationForm, props: { kind: "language" }, meta: { title: "Edit language", kicker: "System" } },
