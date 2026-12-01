@@ -11,6 +11,8 @@ import TransactionView from "./pages/TransactionView.vue";
 import WalletView from "./pages/WalletView.vue";
 import VehicleForm from "./pages/VehicleForm.vue";
 import VehicleTree from "./pages/VehicleTree.vue";
+import FlagForm from "./pages/FlagForm.vue";
+import FlagView from "./pages/FlagView.vue";
 import VehicleLevelForm from "./pages/VehicleLevelForm.vue";
 import VehicleView from "./pages/VehicleView.vue";
 import InvoiceView from "./pages/InvoiceView.vue";
@@ -83,6 +85,9 @@ export default [
   { path: "/integrations", component: PanelPage, props: { page: "integrations" }, meta: { title: "API & integrations", kicker: "Platform" } },
   { path: "/legal", component: TablePage, props: { page: "legal" }, meta: { title: "Legal & pages", kicker: "System" } },
   { path: "/localisation", component: TablePage, props: { page: "localisation" }, meta: { title: "Languages & currencies", kicker: "System" } },
+  { path: "/flags/new", component: FlagForm, meta: { title: "New flag", kicker: "Platform" } },
+  { path: "/flags/:id", component: FlagView, meta: { title: "Feature flag", kicker: "Platform" } },
+  { path: "/flags/:id/edit", component: FlagForm, meta: { title: "Edit flag", kicker: "Platform" } },
   { path: "/flags", component: TablePage, props: { page: "flags" }, meta: { title: "Feature flags", kicker: "Platform" } },
   { path: "/roadmap", component: TablePage, props: { page: "roadmap" }, meta: { title: "Changelog & roadmap", kicker: "Growth" } },
 ];

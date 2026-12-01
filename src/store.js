@@ -169,3 +169,9 @@ records.vehicles = tree.engines.map((row) => ({
   stage2: row.stage2,
   status: row.status,
 }));
+
+records.flags = (allPages.flags?.tabs?.[0]?.rows ?? []).map((row) => ({
+  ...row,
+  id: row.flag,
+  description: "Rolled out from the super admin console.",
+}));
