@@ -4,7 +4,7 @@ import { useRouter } from "vue-router";
 import DataTable from "../components/DataTable.vue";
 import { all as pages } from "../registry.js";
 import forms from "../forms.js";
-import { RECORD_PAGES, removeRecord, removeTicket, rowsFor, tickets } from "../store.js";
+import { RECORD_PAGES, removeRecord, removeTicket, rowsFor, saveRecord, tickets } from "../store.js";
 
 const props = defineProps({ page: { type: String, required: true } });
 const router = useRouter();
@@ -12,9 +12,18 @@ const config = computed(() => pages[props.page]);
 const active = ref(0);
 const isTickets = computed(() => props.page === "tickets");
 const managed = computed(() => RECORD_PAGES.includes(props.page));
+const isBilling = computed(() => props.page === "billing");
+const billingKey = computed(() => {
+  if (!isBilling.value) return null;
+  const label = config.value.tabs[active.value]?.label ?? "";
+  if (label.startsWith("Subscription")) return "subscriptions";
+  if (label.startsWith("Coupon")) return "coupons";
+  return null;
+});
 
 const rows = computed(() => {
   if (isTickets.value) return tickets;
+  if (isBilling.value && billingKey.value) return rowsFor(billingKey.value);
   if (managed.value) return rowsFor(props.page);
   return config.value.tabs[active.value].rows;
 });
@@ -22,6 +31,11 @@ const rows = computed(() => {
 const primary = computed(() => {
   if (isTickets.value) return { label: "New ticket", icon: "plus", to: "/tickets/new" };
   if (managed.value) return { label: `New ${forms[props.page].title}`, icon: "plus", to: `/${props.page}/new` };
+  if (isBilling.value) {
+    if (billingKey.value === "subscriptions") return { label: "New subscription", icon: "plus", to: "/billing/subscriptions/new" };
+    if (billingKey.value === "coupons") return { label: "New coupon", icon: "plus", to: "/billing/coupons/new" };
+    return { label: "New invoice", icon: "plus", to: "/invoices/new" };
+  }
   return config.value.primary;
 });
 
@@ -38,8 +52,8 @@ function onAction({ row, action }) {
       if (action.tone === "danger") return removeRecord(billingKey.value, row.id);
       return router.push(`/billing/${billingKey.value}/${encodeURIComponent(row.id)}/edit`);
     }
-    if (active.value === 1 && row.number) return router.push(`/invoices/${row.number}`);
-    if (active.value === 2) return saveRecord("subscriptions", row.id, { status: "Retrying" });
+    if (row.number) return router.push(`/invoices/${row.number}`);
+    if (active.value === 2) return saveRecord("subscriptions", id, { status: "Retrying" });
     return;
   }
   if (!managed.value) return;
