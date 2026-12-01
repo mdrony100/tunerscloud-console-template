@@ -21,9 +21,13 @@ import FlagView from "./pages/FlagView.vue";
 import VehicleLevelForm from "./pages/VehicleLevelForm.vue";
 import VehicleView from "./pages/VehicleView.vue";
 import InvoiceView from "./pages/InvoiceView.vue";
+import Login from "./pages/Login.vue";
+import Profile from "./pages/Profile.vue";
 
 export default [
   { path: "/", redirect: "/dashboard" },
+  { path: "/login", component: Login, meta: { title: "Sign in", public: true } },
+  { path: "/profile", component: Profile, meta: { title: "Profile" } },
   { path: "/suppliers/new", component: RecordForm, props: { page: "suppliers" }, meta: { title: "New supplier" } },
   { path: "/suppliers/:id/edit", component: RecordForm, props: { page: "suppliers" }, meta: { title: "Edit supplier" } },
   { path: "/dealers/new", component: RecordForm, props: { page: "dealers" }, meta: { title: "New dealer" } },

@@ -1,10 +1,15 @@
 <script setup>
-import { computed, reactive, ref } from "vue";
+import { computed, reactive, ref, watch } from "vue";
+import { useRoute } from "vue-router";
 import Icon from "../components/Icon.vue";
 import { audit, staff as seedStaff } from "../data.js";
 import { records, removeRecord, saveRecord } from "../store.js";
 
-const tab = ref("staff");
+const route = useRoute();
+const tab = ref(route.query.tab === "audit" ? "audit" : "staff");
+watch(() => route.query.tab, (value) => {
+  tab.value = value === "audit" ? "audit" : "staff";
+});
 const tabs = [
   { key: "staff", label: "Staff & roles" },
   { key: "audit", label: "Audit log" },
