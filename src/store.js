@@ -143,3 +143,8 @@ const txRows = (allPages.transactions?.tabs ?? []).flatMap((tab) => tab.rows ?? 
 records.transactions = txRows
   .filter((row, index) => txRows.findIndex((other) => other.ref === row.ref) === index)
   .map((row) => ({ ...row, id: row.ref }));
+
+records.wallets = (allPages.wallets?.tabs?.[0]?.rows ?? []).map((row) => ({
+  ...row,
+  id: String(row.dealer).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+}));

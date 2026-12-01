@@ -13,6 +13,7 @@ const active = ref(0);
 const isTickets = computed(() => props.page === "tickets");
 const isTx = computed(() => props.page === "transactions");
 const managed = computed(() => RECORD_PAGES.includes(props.page));
+const isWallets = computed(() => props.page === "wallets");
 const isCoupons = computed(() => props.page === "coupons");
 const toast = ref("");
 function flash(message) {
@@ -36,6 +37,7 @@ const billingKey = computed(() => {
 
 const rows = computed(() => {
   if (isTickets.value) return tickets;
+  if (isWallets.value) return rowsFor("wallets");
   if (isTx.value) return rowsFor("transactions");
   if (isBilling.value && billingKey.value) return rowsFor(billingKey.value);
   if (managed.value) return rowsFor(props.page);
@@ -44,10 +46,21 @@ const rows = computed(() => {
 });
 
 const primary = computed(() => {
+  if (isWallets.value) return { label: "Manual top-up", icon: "plus", to: "/wallets/sam-torquelab-uk?topup=1" };
   if (isTickets.value) return { label: "New ticket", icon: "plus", to: "/tickets/new" };
   if (isTx.value) return { label: "Export CSV", icon: "download", action: "export" };
   if (managed.value) return { label: `New ${forms[props.page].title}`, icon: "plus", to: `/${props.page}/new` };
   if (isCoupons.value) return { label: "New coupon", icon: "plus", to: "/billing/coupons/new" };
+  if (isWallets.value) {
+    const key = String(row.id);
+    if (action.icon === "trash") {
+      saveRecord("wallets", key, { balance: 0, status: "Empty" });
+      flash(`${row.dealer} balance set to zero.`);
+      return;
+    }
+    const flag = action.icon === "plus" ? "?topup=1" : "";
+    return router.push(`/wallets/${key}${flag}`);
+  }
   if (isBilling.value) {
     if (billingKey.value === "subscriptions") return { label: "New subscription", icon: "plus", to: "/billing/subscriptions/new" };
     if (billingKey.value === "coupons") return { label: "New coupon", icon: "plus", to: "/billing/coupons/new" };
@@ -87,6 +100,16 @@ function onAction({ row, action }) {
     else if (action.icon === "pencil") router.push(`/tickets/${id}/edit`);
     else if (action.icon === "trash") removeTicket(id);
     return;
+  }
+  if (isWallets.value) {
+    const key = String(row.id);
+    if (action.icon === "trash") {
+      saveRecord("wallets", key, { balance: 0, status: "Empty" });
+      flash(`${row.dealer} balance set to zero.`);
+      return;
+    }
+    const flag = action.icon === "plus" ? "?topup=1" : "";
+    return router.push(`/wallets/${key}${flag}`);
   }
   if (isBilling.value) {
     if (billingKey.value) {

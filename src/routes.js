@@ -8,6 +8,7 @@ import Settings from "./pages/Settings.vue";
 import RecordForm from "./pages/RecordForm.vue";
 import Gateways from "./pages/Gateways.vue";
 import TransactionView from "./pages/TransactionView.vue";
+import WalletView from "./pages/WalletView.vue";
 import InvoiceView from "./pages/InvoiceView.vue";
 
 export default [
@@ -58,6 +59,7 @@ export default [
   { path: "/leads", component: TablePage, props: { page: "leads" }, meta: { title: "Leads & sign-ups", kicker: "Growth" } },
   { path: "/onboarding", component: TablePage, props: { page: "onboarding" }, meta: { title: "Onboarding", kicker: "Growth" } },
   { path: "/catalogue", component: TablePage, props: { page: "catalogue" }, meta: { title: "File services catalogue", kicker: "Platform" } },
+  { path: "/wallets/:id", component: WalletView, meta: { title: "Wallet", kicker: "Billing" } },
   { path: "/wallets", component: TablePage, props: { page: "wallets" }, meta: { title: "Credits & wallets", kicker: "Billing" } },
   { path: "/security", component: PanelPage, props: { page: "security" }, meta: { title: "Security", kicker: "System" } },
   { path: "/integrations", component: PanelPage, props: { page: "integrations" }, meta: { title: "API & integrations", kicker: "Platform" } },
