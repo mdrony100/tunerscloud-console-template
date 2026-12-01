@@ -65,6 +65,7 @@ watch(config, () => (active.value = 0));
       :actions="config.actions"
       :primary="primary"
       @action="onAction"
+      @open="openRow"
     />
   </div>
 </template>

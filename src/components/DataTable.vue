@@ -10,7 +10,7 @@ const props = defineProps({
   perPage: { type: Number, default: 8 },
 });
 
-const emit = defineEmits(["action"]);
+const emit = defineEmits(["action", "open"]);
 const q = ref("");
 const status = ref("all");
 const page = ref(1);
