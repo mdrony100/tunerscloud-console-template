@@ -17,6 +17,7 @@ const isWallets = computed(() => props.page === "wallets");
 const isWidgets = computed(() => props.page === "widgets");
 const isVehicles = computed(() => props.page === "vehicleData");
 const isFlags = computed(() => props.page === "flags");
+const isCatalogue = computed(() => props.page === "catalogue");
 const isCoupons = computed(() => props.page === "coupons");
 const toast = ref("");
 function flash(message) {
@@ -44,6 +45,7 @@ const rows = computed(() => {
   if (isWidgets.value) return rowsFor("widgets");
   if (isVehicles.value) return active.value === 0 ? rowsFor("vehicles") : config.value.tabs[active.value].rows;
   if (isFlags.value) return active.value === 0 ? rowsFor("flags") : config.value.tabs[active.value].rows;
+  if (isCatalogue.value) return active.value === 0 ? rowsFor("services") : rowsFor("packages");
   if (isTx.value) return rowsFor("transactions");
   if (isBilling.value && billingKey.value) return rowsFor(billingKey.value);
   if (managed.value) return rowsFor(props.page);
@@ -54,12 +56,33 @@ const rows = computed(() => {
 const primary = computed(() => {
   if (isVehicles.value) return { label: "New vehicle", icon: "plus", to: "/vehicle-data/new" };
   if (isFlags.value) return { label: "New flag", icon: "plus", to: "/flags/new" };
+  if (isCatalogue.value) return active.value === 0
+    ? { label: "New service", icon: "plus", to: "/catalogue/services/new" }
+    : { label: "New package", icon: "plus", to: "/catalogue/packages/new" };
   if (isWidgets.value) return { label: "Issue widget key", icon: "key", to: "/widgets/new" };
   if (isWallets.value) return { label: "Manual top-up", icon: "plus", to: "/wallets/sam-torquelab-uk?topup=1" };
   if (isTickets.value) return { label: "New ticket", icon: "plus", to: "/tickets/new" };
   if (isTx.value) return { label: "Export CSV", icon: "download", action: "export" };
   if (managed.value) return { label: `New ${forms[props.page].title}`, icon: "plus", to: `/${props.page}/new` };
   if (isCoupons.value) return { label: "New coupon", icon: "plus", to: "/billing/coupons/new" };
+  if (isCatalogue.value) {
+    const key = String(row.id);
+    const store = active.value === 0 ? "services" : "packages";
+    const name = active.value === 0 ? row.service : row.pack;
+    if (action.icon === "pencil") return router.push(`/catalogue/${store}/${key}/edit`);
+    if (action.icon === "copy") {
+      const copy = { ...row, id: `${key} (copy ${Date.now().toString().slice(-4)})` };
+      if (active.value === 0) { copy.service = `${name} (copy)`; copy.suppliers = 0; }
+      else copy.pack = `${name} (copy)`;
+      copy.status = "Review";
+      saveRecord(store, null, copy);
+      flash(`${name} duplicated as ${active.value === 0 ? copy.service : copy.pack}.`);
+      return;
+    }
+    saveRecord(store, key, { status: "Archived" });
+    flash(`${name} archived.`);
+    return;
+  }
   if (isFlags.value) {
     const key = String(row.id);
     if (action.icon === "trash") {
@@ -143,6 +166,24 @@ function onAction({ row, action }) {
     if (action.icon === "eye") router.push(`/tickets/${id}`);
     else if (action.icon === "pencil") router.push(`/tickets/${id}/edit`);
     else if (action.icon === "trash") removeTicket(id);
+    return;
+  }
+  if (isCatalogue.value) {
+    const key = String(row.id);
+    const store = active.value === 0 ? "services" : "packages";
+    const name = active.value === 0 ? row.service : row.pack;
+    if (action.icon === "pencil") return router.push(`/catalogue/${store}/${key}/edit`);
+    if (action.icon === "copy") {
+      const copy = { ...row, id: `${key} (copy ${Date.now().toString().slice(-4)})` };
+      if (active.value === 0) { copy.service = `${name} (copy)`; copy.suppliers = 0; }
+      else copy.pack = `${name} (copy)`;
+      copy.status = "Review";
+      saveRecord(store, null, copy);
+      flash(`${name} duplicated as ${active.value === 0 ? copy.service : copy.pack}.`);
+      return;
+    }
+    saveRecord(store, key, { status: "Archived" });
+    flash(`${name} archived.`);
     return;
   }
   if (isFlags.value) {

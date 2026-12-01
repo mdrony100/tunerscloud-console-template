@@ -175,3 +175,6 @@ records.flags = (allPages.flags?.tabs?.[0]?.rows ?? []).map((row) => ({
   id: row.flag,
   description: "Rolled out from the super admin console.",
 }));
+
+records.services = (allPages.catalogue?.tabs?.[0]?.rows ?? []).map((row) => ({ ...row, id: row.service }));
+records.packages = (allPages.catalogue?.tabs?.[1]?.rows ?? []).map((row) => ({ ...row, id: row.pack }));

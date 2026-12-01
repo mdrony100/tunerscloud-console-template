@@ -12,6 +12,7 @@ import WalletView from "./pages/WalletView.vue";
 import VehicleForm from "./pages/VehicleForm.vue";
 import VehicleTree from "./pages/VehicleTree.vue";
 import FlagForm from "./pages/FlagForm.vue";
+import ServiceForm from "./pages/ServiceForm.vue";
 import FlagView from "./pages/FlagView.vue";
 import VehicleLevelForm from "./pages/VehicleLevelForm.vue";
 import VehicleView from "./pages/VehicleView.vue";
@@ -78,6 +79,10 @@ export default [
   { path: "/settings", component: Settings, meta: { title: "Settings & staff", kicker: "Operations" } },
   { path: "/leads", component: TablePage, props: { page: "leads" }, meta: { title: "Leads & sign-ups", kicker: "Growth" } },
   { path: "/onboarding", component: TablePage, props: { page: "onboarding" }, meta: { title: "Onboarding", kicker: "Growth" } },
+  { path: "/catalogue/services/new", component: ServiceForm, props: { kind: "service" }, meta: { title: "New service", kicker: "Platform" } },
+  { path: "/catalogue/services/:id/edit", component: ServiceForm, props: { kind: "service" }, meta: { title: "Edit service", kicker: "Platform" } },
+  { path: "/catalogue/packages/new", component: ServiceForm, props: { kind: "package" }, meta: { title: "New package", kicker: "Platform" } },
+  { path: "/catalogue/packages/:id/edit", component: ServiceForm, props: { kind: "package" }, meta: { title: "Edit package", kicker: "Platform" } },
   { path: "/catalogue", component: TablePage, props: { page: "catalogue" }, meta: { title: "File services catalogue", kicker: "Platform" } },
   { path: "/wallets/:id", component: WalletView, meta: { title: "Wallet", kicker: "Billing" } },
   { path: "/wallets", component: TablePage, props: { page: "wallets" }, meta: { title: "Credits & wallets", kicker: "Billing" } },
