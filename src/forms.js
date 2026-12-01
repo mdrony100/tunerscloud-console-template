@@ -62,6 +62,20 @@ export const forms = {
       { key: "body", label: "Details", type: "textarea", placeholder: "What changed and why it matters." },
     ],
   },
+  invoices: {
+    title: "invoice",
+    subtitle: "Raise a manual invoice or change one that has already been issued.",
+    fields: [
+      { key: "no", label: "Invoice number", type: "text", placeholder: "INV-2049", required: true },
+      { key: "supplier", label: "Supplier", type: "text", placeholder: "torquehaus", required: true },
+      { key: "amount", label: "Amount", type: "text", placeholder: "A$99.00" },
+      { key: "tax", label: "Tax", type: "select", options: ["GST 10%", "VAT 20%", "GST 15%", "No tax"] },
+      { key: "issued", label: "Issued", type: "date" },
+      { key: "due", label: "Due", type: "date" },
+      { key: "status", label: "Status", type: "select", options: ["Draft", "Sent", "Paid", "Overdue", "Void", "Refunded"] },
+      { key: "notes", label: "Notes", type: "textarea", placeholder: "Visible on the PDF." },
+    ],
+  },
 };
 
 export default forms;

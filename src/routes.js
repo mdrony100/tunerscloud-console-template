@@ -6,6 +6,7 @@ import TicketView from "./pages/TicketView.vue";
 import Plans from "./pages/Plans.vue";
 import Settings from "./pages/Settings.vue";
 import RecordForm from "./pages/RecordForm.vue";
+import InvoiceView from "./pages/InvoiceView.vue";
 
 export default [
   { path: "/", redirect: "/dashboard" },
@@ -29,6 +30,9 @@ export default [
   { path: "/vehicle-data", component: TablePage, props: { page: "vehicleData" }, meta: { title: "Vehicle data", kicker: "Platform" } },
   { path: "/support", component: TablePage, props: { page: "support" }, meta: { title: "Support & jobs", kicker: "Operations" } },
 
+  { path: "/invoices/new", component: RecordForm, props: { page: "invoices" }, meta: { title: "New invoice", kicker: "Billing" } },
+  { path: "/invoices/:id/edit", component: RecordForm, props: { page: "invoices" }, meta: { title: "Edit invoice", kicker: "Billing" } },
+  { path: "/invoices/:id", component: InvoiceView, meta: { title: "Invoice", kicker: "Billing" } },
   { path: "/invoices", component: TablePage, props: { page: "invoices" }, meta: { title: "Invoices", kicker: "Billing" } },
   { path: "/transactions", component: TablePage, props: { page: "transactions" }, meta: { title: "Transactions", kicker: "Billing" } },
   { path: "/coupons", component: TablePage, props: { page: "coupons" }, meta: { title: "Coupons & promotions", kicker: "Billing" } },

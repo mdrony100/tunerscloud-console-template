@@ -101,12 +101,12 @@ export const staff = ["Rony Mia", "Zen El-Kabbout", "Ash Patel"];
 import { reactive as reactiveRecords } from "vue";
 import { all as allPages } from "./registry.js";
 
-export const RECORD_PAGES = ["suppliers", "dealers", "leads", "onboarding", "changelog"];
+export const RECORD_PAGES = ["suppliers", "dealers", "leads", "onboarding", "changelog", "invoices"];
 export const records = reactiveRecords({});
 
 for (const key of RECORD_PAGES) {
   const seed = allPages[key]?.tabs?.[0]?.rows ?? [];
-  records[key] = seed.map((row) => ({ ...row, id: row.id ?? row.slug ?? row.email ?? row.ref ?? row.title }));
+  records[key] = seed.map((row) => ({ ...row, id: row.id ?? row.no ?? row.slug ?? row.email ?? row.ref ?? row.title }));
 }
 
 export function rowsFor(key) {

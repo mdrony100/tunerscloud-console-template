@@ -26,7 +26,7 @@ const primary = computed(() => {
 });
 
 function onAction({ row, action }) {
-  const id = row.id || row.ref;
+  const id = row.id || row.ref || row.no;
   if (isTickets.value) {
     if (action.icon === "eye") router.push(`/tickets/${id}`);
     else if (action.icon === "pencil") router.push(`/tickets/${id}/edit`);
@@ -34,9 +34,16 @@ function onAction({ row, action }) {
     return;
   }
   if (!managed.value) return;
+  if (props.page === "invoices") {
+    if (action.icon === "trash") return removeRecord("invoices", id);
+    if (action.icon === "pencil") return router.push(`/invoices/${id}/edit`);
+    if (action.icon === "refresh") return saveRecord("invoices", id, { status: "Paid" });
+    return router.push(`/invoices/${id}`);
+  }
   if (action.tone === "danger") removeRecord(props.page, id);
   else router.push(`/${props.page}/${id}/edit`);
 }
+
 
 watch(config, () => (active.value = 0));
 </script>
