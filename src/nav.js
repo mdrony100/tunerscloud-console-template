@@ -28,6 +28,7 @@ export default [
   { label: "Platform", items: [
     { to: "/widgets", label: "Widgets", icon: "plug" },
     { to: "/vehicle-data", label: "Vehicle data", icon: "database" },
+    { to: "/vehicle-data/tree", label: "Makes & models", icon: "layers" },
     { to: "/catalogue", label: "File services", icon: "tag" },
     { to: "/integrations", label: "API & integrations", icon: "key" },
     { to: "/flags", label: "Feature flags", icon: "bolt" },

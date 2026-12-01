@@ -10,6 +10,8 @@ import Gateways from "./pages/Gateways.vue";
 import TransactionView from "./pages/TransactionView.vue";
 import WalletView from "./pages/WalletView.vue";
 import VehicleForm from "./pages/VehicleForm.vue";
+import VehicleTree from "./pages/VehicleTree.vue";
+import VehicleLevelForm from "./pages/VehicleLevelForm.vue";
 import VehicleView from "./pages/VehicleView.vue";
 import InvoiceView from "./pages/InvoiceView.vue";
 
@@ -38,6 +40,15 @@ export default [
   { path: "/widgets/new", component: RecordForm, props: { page: "widgets" }, meta: { title: "Issue widget key", kicker: "Platform" } },
   { path: "/widgets/:id/edit", component: RecordForm, props: { page: "widgets" }, meta: { title: "Widget key", kicker: "Platform" } },
   { path: "/widgets", component: TablePage, props: { page: "widgets" }, meta: { title: "Widgets", kicker: "Platform" } },
+    { path: "/vehicle-data/tree", component: VehicleTree, meta: { title: "Makes & models", kicker: "Platform" } },
+  { path: "/vehicle-data/makes/new", component: VehicleLevelForm, props: { level: "makes" }, meta: { title: "New make", kicker: "Platform" } },
+  { path: "/vehicle-data/makes/:id/edit", component: VehicleLevelForm, props: { level: "makes" }, meta: { title: "Edit make", kicker: "Platform" } },
+  { path: "/vehicle-data/models/new", component: VehicleLevelForm, props: { level: "models" }, meta: { title: "New model", kicker: "Platform" } },
+  { path: "/vehicle-data/models/:id/edit", component: VehicleLevelForm, props: { level: "models" }, meta: { title: "Edit model", kicker: "Platform" } },
+  { path: "/vehicle-data/years/new", component: VehicleLevelForm, props: { level: "years" }, meta: { title: "New year", kicker: "Platform" } },
+  { path: "/vehicle-data/years/:id/edit", component: VehicleLevelForm, props: { level: "years" }, meta: { title: "Edit year", kicker: "Platform" } },
+  { path: "/vehicle-data/engines/new", component: VehicleLevelForm, props: { level: "engines" }, meta: { title: "New engine", kicker: "Platform" } },
+  { path: "/vehicle-data/engines/:id/edit", component: VehicleLevelForm, props: { level: "engines" }, meta: { title: "Edit engine", kicker: "Platform" } },
   { path: "/vehicle-data/new", component: VehicleForm, props: { page: "vehicles" }, meta: { title: "New make", kicker: "Platform" } },
   { path: "/vehicle-data/:id", component: VehicleView, meta: { title: "Vehicle data", kicker: "Platform" } },
   { path: "/vehicle-data/:id/edit", component: VehicleForm, props: { page: "vehicles" }, meta: { title: "Edit make", kicker: "Platform" } },

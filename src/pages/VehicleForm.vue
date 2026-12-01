@@ -2,7 +2,7 @@
 import { computed, reactive, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import Icon from "../components/Icon.vue";
-import { catalogue } from "../vehicle-catalogue.js";
+import { tree, modelsOf, yearsOf, enginesOf } from "../hierarchy.js";
 import { findRecord, saveRecord } from "../store.js";
 
 const props = defineProps({ page: { type: String, required: true } });
@@ -24,20 +24,21 @@ const form = reactive({
 });
 const errors = reactive({});
 
-const makes = computed(() => Object.keys(catalogue));
-const models = computed(() => (form.make ? Object.keys(catalogue[form.make] ?? {}) : []));
-const years = computed(() => (form.make && form.model ? Object.keys(catalogue[form.make]?.[form.model] ?? {}) : []));
-const engines = computed(() =>
-  form.make && form.model && form.year ? Object.keys(catalogue[form.make]?.[form.model]?.[form.year] ?? {}) : [],
-);
+const makes = computed(() => tree.makes.map((make) => make.name));
+const makeRow = computed(() => tree.makes.find((make) => make.name === form.make));
+const modelRow = computed(() => (makeRow.value ? modelsOf(makeRow.value.id).find((m) => m.name === form.model) : null));
+const yearRow = computed(() => (modelRow.value ? yearsOf(modelRow.value.id).find((y) => y.name === form.year) : null));
+const models = computed(() => (makeRow.value ? modelsOf(makeRow.value.id).map((m) => m.name) : []));
+const years = computed(() => (modelRow.value ? yearsOf(modelRow.value.id).map((y) => y.name) : []));
+const engines = computed(() => (yearRow.value ? enginesOf(yearRow.value.id).map((e) => e.name) : []));
 
 function pickEngine() {
-  const figures = catalogue[form.make]?.[form.model]?.[form.year]?.[form.engine];
-  if (!figures) return;
-  form.power = figures.power;
-  form.torque = figures.torque;
-  form.gainPower = figures.tunedPower - figures.power;
-  form.gainTorque = figures.tunedTorque - figures.torque;
+  const row = yearRow.value ? enginesOf(yearRow.value.id).find((e) => e.name === form.engine) : null;
+  if (!row) return;
+  form.power = row.power;
+  form.torque = row.torque;
+  form.gainPower = row.gainPower;
+  form.gainTorque = row.gainTorque;
 }
 
 function onMake() { form.model = ""; form.year = ""; form.engine = ""; }
