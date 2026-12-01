@@ -5,13 +5,14 @@ import Icon from "../components/Icon.vue";
 import forms from "../forms.js";
 import { findRecord, saveRecord } from "../store.js";
 
-const props = defineProps({ page: { type: String, required: true }, base: { type: String, default: "" } });
+const props = defineProps({ page: { type: String, required: true }, base: { type: String, default: "" }, readonly: { type: Boolean, default: false } });
 const basePath = computed(() => props.base || `/${props.page}`);
 const route = useRoute();
 const router = useRouter();
 
 const config = computed(() => forms[props.page]);
 const editing = computed(() => Boolean(route.params.id));
+const viewing = computed(() => props.readonly || route.query.view === "1");
 const existing = computed(() => (editing.value ? findRecord(props.page, route.params.id) : null));
 
 const form = reactive({});
@@ -46,15 +47,7 @@ function cancel() {
 
 <template>
   <div class="space-y-3">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 class="text-xl font-semibold text-slate-800">
-          {{ editing ? `Edit ${config.title}` : `New ${config.title}` }}
-        </h1>
-        <p class="text-sm text-slate-500">
-          {{ config.subtitle }}
-        </p>
-      </div>
+    <div class="flex justify-end">
       <button class="btn btn-light" type="button" @click="cancel">
         <Icon name="chevron" :size="15" /> Back to list
       </button>
@@ -77,18 +70,21 @@ function cancel() {
             v-model="form[field.key]"
             class="form-control"
             rows="3"
-            :placeholder="field.placeholder"
+            :placeholder="field.placeholder || 'Add a note'"
+            :disabled="viewing"
           />
           <select
             v-else-if="field.type === 'select'"
             v-model="form[field.key]"
             class="form-control"
+            :disabled="viewing"
+            placeholder="Choose…"
           >
             <option value="">Choose…</option>
             <option v-for="option in field.options" :key="option" :value="option">{{ option }}</option>
           </select>
           <span v-else-if="field.type === 'checkbox'" class="form-check">
-            <input v-model="form[field.key]" type="checkbox" class="form-check-input">
+            <input v-model="form[field.key]" type="checkbox" class="form-check-input" :disabled="viewing">
             <span class="form-check-label">{{ field.placeholder || "Done" }}</span>
           </span>
           <input
@@ -96,13 +92,14 @@ function cancel() {
             v-model="form[field.key]"
             class="form-control"
             :type="field.type === 'number' ? 'number' : field.type === 'date' ? 'date' : 'text'"
-            :placeholder="field.placeholder"
+            :placeholder="field.placeholder || (field.type === 'date' ? 'YYYY-MM-DD' : field.type === 'number' ? '0' : 'Enter a value')"
+            :disabled="viewing"
           >
           <span v-if="errors[field.key]" class="form-text text-red-600">{{ errors[field.key] }}</span>
         </label>
       </div>
-      <div class="flex items-center gap-2 border-t border-black/10 px-4 py-3">
-        <button class="btn btn-brand" type="button" @click="save">
+      <div class="flex items-center gap-2 border-t border-white/10 px-4 py-3">
+        <button v-if="!viewing" class="btn btn-brand" type="button" @click="save">
           <Icon name="check" :size="15" /> {{ editing ? "Save changes" : `Create ${config.title}` }}
         </button>
         <button class="btn btn-light" type="button" @click="cancel">

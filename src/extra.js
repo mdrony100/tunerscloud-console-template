@@ -1,18 +1,19 @@
 // Screens 22-31: growth, risk and day-to-day control.
 export const extra = {
   leads: {
-    title: "Leads & sign-ups",
+    title: "Leads & Onboarding",
     kicker: "Growth",
-    intro: "Trial sign-ups, demo requests and abandoned onboarding, with who owns the follow-up.",
+    intro: "Trial sign-ups, demo requests and the onboarding checklist, with who owns the follow-up.",
     primary: { label: "Add lead", icon: "plus" },
     actions: [
-      { icon: "eye", label: "Open lead" },
-      { icon: "pencil", label: "Log follow-up" },
-      { icon: "mail", label: "Email" },
+      { icon: "eye", label: "View" },
+      { icon: "pencil", label: "Edit" },
+      { icon: "trash", label: "Delete", tone: "danger" },
     ],
     tabs: [
       {
-        label: "All leads",
+        key: "leads",
+        label: "Leads",
         columns: [
           { key: "company", label: "Company", type: "sub" },
           { key: "contact", label: "Contact" },
@@ -22,25 +23,44 @@ export const extra = {
           { key: "next", label: "Next follow-up" },
         ],
         rows: [
-          { company: "Torque Lab", contact: "daz@torquelab.uk", source: "Trial", stage: "Trial running", owner: "Rony", next: "Today 16:00" },
-          { company: "Coastal Remaps", contact: "sam@coastalremaps.au", source: "Demo request", stage: "Demo booked", owner: "Zen", next: "Thu 10:00" },
-          { company: "Diesel Dynamics", contact: "info@dieseldyn.co.nz", source: "Referral", stage: "Onboarding stuck", owner: "Rony", next: "Tomorrow" },
-          { company: "Revline Tuning", contact: "hello@revline.de", source: "Pricing page", stage: "Abandoned", owner: "Unassigned", next: "Overdue 2 days" },
-          { company: "Map Masters", contact: "lee@mapmasters.co.za", source: "Webinar", stage: "Won", owner: "Zen", next: "Kick-off done" },
+          { id: "torque-lab", company: "Torque Lab", contact: "daz@torquelab.uk", source: "Trial", stage: "Trial running", owner: "Rony", next: "Today 16:00" },
+          { id: "coastal-remaps", company: "Coastal Remaps", contact: "sam@coastalremaps.au", source: "Demo request", stage: "Demo booked", owner: "Zen", next: "Thu 10:00" },
+          { id: "diesel-dynamics", company: "Diesel Dynamics", contact: "info@dieseldyn.co.nz", source: "Referral", stage: "Onboarding stuck", owner: "Rony", next: "Tomorrow" },
+          { id: "revline-tuning", company: "Revline Tuning", contact: "hello@revline.de", source: "Pricing page", stage: "Abandoned", owner: "Unassigned", next: "Overdue 2 days" },
+          { id: "map-masters", company: "Map Masters", contact: "lee@mapmasters.co.za", source: "Webinar", stage: "Won", owner: "Zen", next: "Kick-off done" },
         ],
       },
       {
-        label: "Abandoned",
+        key: "onboarding",
+        label: "Onboarding",
         columns: [
-          { key: "company", label: "Company", type: "sub" },
-          { key: "step", label: "Stopped at" },
-          { key: "when", label: "Last seen" },
-          { key: "stage", label: "Status", type: "status" },
+          { key: "supplier", label: "Supplier", type: "sub" },
+          { key: "domain", label: "Domain", type: "status" },
+          { key: "gateway", label: "Gateway", type: "status" },
+          { key: "prices", label: "Prices", type: "status" },
+          { key: "job", label: "First job", type: "status" },
+          { key: "progress", label: "Done", type: "num" },
+          { key: "owner", label: "Owner" },
         ],
         rows: [
-          { company: "Revline Tuning", step: "Domain connect", when: "3 days ago", stage: "Abandoned" },
-          { company: "Alpha Performance", step: "Payment step", when: "Yesterday", stage: "Needs nudge" },
-          { company: "GT Motorsport", step: "Email verify", when: "5 days ago", stage: "Expired" },
+          { id: "diesel-dynamics", supplier: "Diesel Dynamics", domain: "Verified", gateway: "Pending", prices: "Set", job: "Waiting", progress: "2 of 4", owner: "Rony" },
+          { id: "torque-lab", supplier: "Torque Lab", domain: "Verified", gateway: "Verified", prices: "Pending", job: "Waiting", progress: "2 of 4", owner: "Zen" },
+          { id: "coastal-remaps", supplier: "Coastal Remaps", domain: "Pending", gateway: "Pending", prices: "Pending", job: "Waiting", progress: "1 of 4", owner: "Rony" },
+          { id: "map-masters", supplier: "Map Masters", domain: "Verified", gateway: "Verified", prices: "Set", job: "Received", progress: "4 of 4", owner: "Zen" },
+        ],
+      },
+      {
+        key: "complete",
+        label: "Complete",
+        columns: [
+          { key: "supplier", label: "Supplier", type: "sub" },
+          { key: "completed", label: "Completed" },
+          { key: "days", label: "Days to launch", type: "num" },
+          { key: "owner", label: "Owner" },
+        ],
+        rows: [
+          { id: "zen-tune", supplier: "Zen Tune", completed: "2026-11-18", days: 2, owner: "Rony" },
+          { id: "obd-coding", supplier: "OBD Coding", completed: "2026-11-24", days: 3, owner: "Zen" },
         ],
       },
     ],
@@ -68,10 +88,10 @@ export const extra = {
           { key: "owner", label: "Owner" },
         ],
         rows: [
-          { supplier: "Diesel Dynamics", domain: "Verified", gateway: "Pending", prices: "Set", job: "Waiting", progress: "2 of 4", owner: "Rony" },
-          { supplier: "Torque Lab", domain: "Verified", gateway: "Verified", prices: "Pending", job: "Waiting", progress: "2 of 4", owner: "Zen" },
-          { supplier: "Coastal Remaps", domain: "Pending", gateway: "Pending", prices: "Pending", job: "Waiting", progress: "1 of 4", owner: "Rony" },
-          { supplier: "Map Masters", domain: "Verified", gateway: "Verified", prices: "Set", job: "Received", progress: "4 of 4", owner: "Zen" },
+          { id: "diesel-dynamics", supplier: "Diesel Dynamics", domain: "Verified", gateway: "Pending", prices: "Set", job: "Waiting", progress: "2 of 4", owner: "Rony" },
+          { id: "torque-lab", supplier: "Torque Lab", domain: "Verified", gateway: "Verified", prices: "Pending", job: "Waiting", progress: "2 of 4", owner: "Zen" },
+          { id: "coastal-remaps", supplier: "Coastal Remaps", domain: "Pending", gateway: "Pending", prices: "Pending", job: "Waiting", progress: "1 of 4", owner: "Rony" },
+          { id: "map-masters", supplier: "Map Masters", domain: "Verified", gateway: "Verified", prices: "Set", job: "Received", progress: "4 of 4", owner: "Zen" },
         ],
       },
       {
@@ -119,20 +139,6 @@ export const extra = {
           { service: "AdBlue off", group: "Emissions", suggested: "A$180.00", suppliers: 4, status: "Active" },
         ],
       },
-      {
-        label: "Credit packages",
-        columns: [
-          { key: "pack", label: "Package" },
-          { key: "credits", label: "Credits", type: "num" },
-          { key: "price", label: "Price" },
-          { key: "status", label: "Status", type: "status" },
-        ],
-        rows: [
-          { pack: "Starter 10", credits: 10, price: "A$250.00", status: "Active" },
-          { pack: "Workshop 50", credits: 50, price: "A$1,100.00", status: "Active" },
-          { pack: "Group 200", credits: 200, price: "A$4,000.00", status: "Active" },
-        ],
-      },
     ],
   },
 
@@ -176,6 +182,21 @@ export const extra = {
           { when: "Today 09:12", dealer: "sam@torquelab.uk", kind: "Manual top-up", amount: 20, by: "Rony" },
           { when: "Today 08:40", dealer: "lee@mapmasters.co.za", kind: "File job", amount: -1, by: "System" },
           { when: "Yesterday", dealer: "daz@coastalremaps.au", kind: "Refund", amount: 2, by: "Zen" },
+        ],
+      },
+      {
+        key: "credit-packages",
+        label: "Credit packages",
+        columns: [
+          { key: "pack", label: "Package" },
+          { key: "credits", label: "Credits", type: "num" },
+          { key: "price", label: "Price" },
+          { key: "status", label: "Status", type: "status" },
+        ],
+        rows: [
+          { id: "starter-10", pack: "Starter 10", credits: 10, price: "A$250.00", status: "Active" },
+          { id: "workshop-50", pack: "Workshop 50", credits: 50, price: "A$1,100.00", status: "Active" },
+          { id: "group-200", pack: "Group 200", credits: 200, price: "A$4,000.00", status: "Active" },
         ],
       },
     ],

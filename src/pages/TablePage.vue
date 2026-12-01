@@ -1,15 +1,33 @@
 <script setup>
 import { computed, ref, watch } from "vue";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import DataTable from "../components/DataTable.vue";
+import VehicleTree from "./VehicleTree.vue";
 import { all as pages } from "../registry.js";
 import forms from "../forms.js";
 import { RECORD_PAGES, removeRecord, removeTicket, rowsFor, saveRecord, tickets } from "../store.js";
 
 const props = defineProps({ page: { type: String, required: true } });
+const route = useRoute();
 const router = useRouter();
 const config = computed(() => pages[props.page]);
+
+function slug(label) {
+  return String(label || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+function indexFor(tab) {
+  const tabs = config.value?.tabs ?? [];
+  if (!tab) return 0;
+  const found = tabs.findIndex((item) => item.key === tab || slug(item.label) === tab);
+  return found >= 0 ? found : 0;
+}
 const active = ref(0);
+const activeTab = computed(() => config.value?.tabs?.[active.value] ?? { label: "", columns: [], rows: [] });
+function selectTab(index) {
+  active.value = index;
+  const tab = config.value.tabs[index];
+  router.replace({ query: { ...route.query, tab: tab.key || slug(tab.label) } });
+}
 const isTickets = computed(() => props.page === "tickets");
 const isTx = computed(() => props.page === "transactions");
 const managed = computed(() => RECORD_PAGES.includes(props.page));
@@ -36,35 +54,57 @@ function duplicate(row) {
 const isBilling = computed(() => props.page === "billing");
 const billingKey = computed(() => {
   if (!isBilling.value) return null;
-  const label = config.value.tabs[active.value]?.label ?? "";
-  if (label.startsWith("Subscription")) return "subscriptions";
-  if (label.startsWith("Coupon")) return "coupons";
+  if (tabLabel.value.startsWith("Subscription")) return "subscriptions";
   return null;
 });
 
+const tabLabel = computed(() => activeTab.value.label ?? "");
 const rows = computed(() => {
+  if (activeTab.value.key === "tree") return [];
   if (isTickets.value) return tickets;
-  if (isWallets.value) return rowsFor("wallets");
+  if (isWallets.value) {
+    if (tabLabel.value.startsWith("Credit")) return rowsFor("packages");
+    if (tabLabel.value.startsWith("Ledger")) return activeTab.value.rows;
+    return rowsFor("wallets");
+  }
   if (isWidgets.value) return rowsFor("widgets");
-  if (isVehicles.value) return active.value === 0 ? rowsFor("vehicles") : config.value.tabs[active.value].rows;
-  if (isFlags.value) return active.value === 0 ? rowsFor("flags") : config.value.tabs[active.value].rows;
-  if (isCatalogue.value) return active.value === 0 ? rowsFor("services") : rowsFor("packages");
+  if (isVehicles.value) return activeTab.value.rows ?? [];
+  if (isFlags.value) return active.value === 0 ? rowsFor("flags") : activeTab.value.rows;
+  if (isCatalogue.value) return rowsFor("services");
   if (isAnnouncements.value) return active.value === 0 ? rowsFor("announcements") : rowsFor("changelog");
   if (isLocalisation.value) return [rowsFor("currencies"), rowsFor("languages"), rowsFor("taxRules")][active.value] ?? [];
   if (isLegal.value) return active.value === 0 ? rowsFor("policies") : rowsFor("gdpr");
   if (isTx.value) return rowsFor("transactions");
+  if (props.page === "leads") {
+    if (tabLabel.value.startsWith("Onboarding")) return rowsFor("onboarding");
+    if (tabLabel.value.startsWith("Complete")) return activeTab.value.rows;
+    return rowsFor("leads");
+  }
   if (isBilling.value && billingKey.value) return rowsFor(billingKey.value);
   if (managed.value) return rowsFor(props.page);
-  if (isCoupons.value) return active.value === 0 ? rowsFor("coupons") : config.value.tabs[active.value].rows;
-  return config.value.tabs[active.value].rows;
+  if (isCoupons.value) return active.value === 0 ? rowsFor("coupons") : activeTab.value.rows;
+  return activeTab.value.rows ?? [];
+});
+
+const tableActions = computed(() => {
+  if (props.page === "dealers") return [{ icon: "eye", label: "View" }];
+  if (isWallets.value && tabLabel.value.startsWith("Credit")) {
+    return [
+      { icon: "pencil", label: "Edit" },
+      { icon: "copy", label: "Duplicate" },
+      { icon: "trash", label: "Archive", tone: "danger" },
+    ];
+  }
+  if (props.page === "leads" && tabLabel.value.startsWith("Complete")) return [{ icon: "eye", label: "View" }];
+  return config.value.actions ?? [];
 });
 
 const primary = computed(() => {
-  if (isVehicles.value) return { label: "New vehicle", icon: "plus", to: "/vehicle-data/new" };
-  if (isFlags.value) return { label: "New flag", icon: "plus", to: "/flags/new" };
-  if (isCatalogue.value) return active.value === 0
-    ? { label: "New service", icon: "plus", to: "/catalogue/services/new" }
-    : { label: "New package", icon: "plus", to: "/catalogue/packages/new" };
+  if (activeTab.value.key === "tree") return null;
+  if (isVehicles.value && active.value === 0) return { label: "New vehicle", icon: "plus", to: "/vehicle-data/new" };
+  if (isVehicles.value) return null;
+  if (isFlags.value && active.value === 0) return { label: "New flag", icon: "plus", to: "/flags/new" };
+  if (isCatalogue.value) return { label: "New service", icon: "plus", to: "/catalogue/services/new" };
   if (isAnnouncements.value) return active.value === 0
     ? { label: "New announcement", icon: "plus", to: "/announcements/new" }
     : { label: "New changelog entry", icon: "plus", to: "/announcements/changelog/new" };
@@ -72,80 +112,26 @@ const primary = computed(() => {
     ? { label: "New version", icon: "plus", to: "/legal/policies/new" }
     : { label: "New request", icon: "plus", to: "/legal/gdpr/new" };
   if (isWidgets.value) return { label: "Issue widget key", icon: "key", to: "/widgets/new" };
-  if (isWallets.value) return { label: "Manual top-up", icon: "plus", to: "/wallets/sam-torquelab-uk?topup=1" };
+  if (isWallets.value) {
+    if (tabLabel.value.startsWith("Credit")) return { label: "New package", icon: "plus", to: "/catalogue/packages/new" };
+    if (tabLabel.value.startsWith("Ledger")) return null;
+    return { label: "Manual top-up", icon: "plus", to: "/wallets/sam-torquelab-uk?topup=1" };
+  }
   if (isTickets.value) return { label: "New ticket", icon: "plus", to: "/tickets/new" };
   if (isTx.value) return { label: "Export CSV", icon: "download", action: "export" };
-  if (managed.value) return { label: `New ${forms[props.page].title}`, icon: "plus", to: `/${props.page}/new` };
-  if (isCoupons.value) return { label: "New coupon", icon: "plus", to: "/billing/coupons/new" };
-  if (isCatalogue.value) {
-    const key = String(row.id);
-    const store = active.value === 0 ? "services" : "packages";
-    const name = active.value === 0 ? row.service : row.pack;
-    if (action.icon === "pencil") return router.push(`/catalogue/${store}/${key}/edit`);
-    if (action.icon === "copy") {
-      const copy = { ...row, id: `${key} (copy ${Date.now().toString().slice(-4)})` };
-      if (active.value === 0) { copy.service = `${name} (copy)`; copy.suppliers = 0; }
-      else copy.pack = `${name} (copy)`;
-      copy.status = "Review";
-      saveRecord(store, null, copy);
-      flash(`${name} duplicated as ${active.value === 0 ? copy.service : copy.pack}.`);
-      return;
-    }
-    saveRecord(store, key, { status: "Archived" });
-    flash(`${name} archived.`);
-    return;
+  if (props.page === "dealers") return null;
+  if (props.page === "leads") {
+    if (tabLabel.value.startsWith("Onboarding")) return { label: "New onboarding", icon: "plus", to: "/onboarding/new" };
+    if (tabLabel.value.startsWith("Complete")) return null;
+    return { label: "Add lead", icon: "plus", to: "/leads/new" };
   }
-  if (isFlags.value) {
-    const key = String(row.id);
-    if (action.icon === "trash") {
-      removeRecord("flags", key);
-      flash(`${row.flag} deleted.`);
-      return;
-    }
-    if (action.icon === "pencil") return router.push(`/flags/${key}/edit`);
-    return router.push(`/flags/${key}`);
-  }
-  if (isVehicles.value) {
-    const key = String(row.id);
-    if (action.icon === "trash") {
-      removeRecord("vehicles", key);
-      flash(`${row.make} ${row.model} archived.`);
-      return;
-    }
-    if (action.icon === "pencil") return router.push(`/vehicle-data/${key}/edit`);
-    return router.push(`/vehicle-data/${key}`);
-  }
-  if (isWidgets.value) {
-    const key = String(row.id);
-    if (action.icon === "copy") {
-      const value = row.key && !String(row.key).includes("…") ? row.key : `wk_live_${key.slice(0, 4)}${Math.random().toString(36).slice(2, 8)}`;
-      navigator.clipboard?.writeText(value).catch(() => {});
-      flash(`${row.name} key copied: ${value}`);
-      return;
-    }
-    if (action.icon === "trash") {
-      removeRecord("widgets", key);
-      flash(`${row.name} key revoked for ${row.supplier}.`);
-      return;
-    }
-    return router.push(`/widgets/${key}/edit`);
-  }
-  if (isWallets.value) {
-    const key = String(row.id);
-    if (action.icon === "trash") {
-      saveRecord("wallets", key, { balance: 0, status: "Empty" });
-      flash(`${row.dealer} balance set to zero.`);
-      return;
-    }
-    const flag = action.icon === "plus" ? "?topup=1" : "";
-    return router.push(`/wallets/${key}${flag}`);
-  }
+  if (isCoupons.value && active.value === 0) return { label: "New coupon", icon: "plus", to: "/coupons/new" };
   if (isBilling.value) {
     if (billingKey.value === "subscriptions") return { label: "New subscription", icon: "plus", to: "/billing/subscriptions/new" };
-    if (billingKey.value === "coupons") return { label: "New coupon", icon: "plus", to: "/billing/coupons/new" };
-    return { label: "New invoice", icon: "plus", to: "/invoices/new" };
+    return null;
   }
-  return config.value.primary;
+  if (managed.value && forms[props.page]) return { label: `New ${forms[props.page].title}`, icon: "plus", to: `/${props.page}/new` };
+  return config.value.primary ?? null;
 });
 
 function exportCsv() {
@@ -244,14 +230,19 @@ function onAction({ row, action }) {
     return router.push(`/flags/${key}`);
   }
   if (isVehicles.value) {
-    const key = String(row.id);
-    if (action.icon === "trash") {
-      removeRecord("vehicles", key);
-      flash(`${row.make} ${row.model} archived.`);
-      return;
+    if (activeTab.value.key === "catalogue") {
+      const makeId = String(row.make || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      if (action.icon === "trash") {
+        const list = activeTab.value.rows;
+        const index = list.findIndex((item) => item.make === row.make);
+        if (index >= 0) list.splice(index, 1);
+        flash(`${row.make} archived.`);
+        return;
+      }
+      if (action.icon === "pencil") return router.push(`/vehicle-data/makes/${makeId}/edit`);
+      return router.push({ path: "/vehicle-data", query: { tab: "tree", level: "models" } });
     }
-    if (action.icon === "pencil") return router.push(`/vehicle-data/${key}/edit`);
-    return router.push(`/vehicle-data/${key}`);
+    return;
   }
   if (isWidgets.value) {
     const key = String(row.id);
@@ -268,6 +259,20 @@ function onAction({ row, action }) {
     }
     return router.push(`/widgets/${key}/edit`);
   }
+  if (isWallets.value && tabLabel.value.startsWith("Credit")) {
+    const key = String(row.id);
+    const name = row.pack;
+    if (action.icon === "pencil") return router.push(`/catalogue/packages/${key}/edit`);
+    if (action.icon === "copy") {
+      const copy = { ...row, id: `${key} (copy ${Date.now().toString().slice(-4)})`, pack: `${name} (copy)`, status: "Review" };
+      saveRecord("packages", null, copy);
+      flash(`${name} duplicated as ${copy.pack}.`);
+      return;
+    }
+    saveRecord("packages", key, { status: "Archived" });
+    flash(`${name} archived.`);
+    return;
+  }
   if (isWallets.value) {
     const key = String(row.id);
     if (action.icon === "trash") {
@@ -280,11 +285,18 @@ function onAction({ row, action }) {
   }
   if (isBilling.value) {
     if (billingKey.value) {
-      if (action.tone === "danger") return removeRecord(billingKey.value, row.id);
+      if (action.icon === "pencil") return router.push(`/billing/${billingKey.value}/${encodeURIComponent(row.id)}/edit`);
+      if (action.icon === "refresh") {
+        saveRecord(billingKey.value, row.id, { status: "Retrying" });
+        flash(`${row.supplier} payment queued for retry.`);
+        return;
+      }
       return router.push(`/billing/${billingKey.value}/${encodeURIComponent(row.id)}/edit`);
     }
-    if (row.number) return router.push(`/invoices/${row.number}`);
-    if (active.value === 2) return saveRecord("subscriptions", id, { status: "Retrying" });
+    if (action.icon === "refresh") {
+      flash(`${row.supplier} payment queued for retry.`);
+      return;
+    }
     return;
   }
   if (isCoupons.value) {
@@ -295,7 +307,28 @@ function onAction({ row, action }) {
       flash(code + " removed");
       return;
     }
-    return router.push("/billing/coupons/" + encodeURIComponent(code) + "/edit");
+    return router.push("/coupons/" + encodeURIComponent(code) + "/edit");
+  }
+  if (props.page === "leads") {
+    if (tabLabel.value.startsWith("Complete")) {
+      flash(`${row.supplier} has already launched.`);
+      return;
+    }
+    if (tabLabel.value.startsWith("Onboarding")) {
+      if (action.icon === "trash") return removeRecord("onboarding", id);
+      if (action.icon === "pencil" || action.icon === "eye") return router.push(`/onboarding/${id}/edit`);
+      return;
+    }
+    if (action.icon === "trash") return removeRecord("leads", id);
+    return router.push(`/leads/${id}/edit`);
+  }
+  if (props.page === "dealers") return router.push(`/dealers/${encodeURIComponent(id)}`);
+  if (props.page === "support" && action.icon === "trash") {
+    const list = activeTab.value.rows ?? [];
+    const index = list.indexOf(row);
+    if (index >= 0) list.splice(index, 1);
+    flash("Closed.");
+    return;
   }
   if (!managed.value) return;
   if (props.page === "invoices") {
@@ -309,35 +342,36 @@ function onAction({ row, action }) {
 }
 
 
-watch(config, () => (active.value = 0));
+watch(() => [props.page, route.query.tab], () => {
+  active.value = indexFor(route.query.tab);
+}, { immediate: true });
 </script>
 
 <template>
   <div class="space-y-3">
-    <p class="max-w-3xl text-sm text-slate-600">{{ config.intro }}</p>
-
-    <div v-if="config.tabs.length > 1" class="flex flex-wrap gap-1 border-b border-black/10">
+    <div v-if="config.tabs.length > 1" class="flex flex-wrap gap-1 border-b border-white/10">
       <button
         v-for="(tab, index) in config.tabs"
         :key="tab.label"
         type="button"
         class="-mb-px border-b-2 px-3 py-2 text-sm font-semibold"
-        :class="index === active ? 'border-brand text-brand' : 'border-transparent text-slate-500 hover:text-slate-700'"
-        @click="active = index"
+        :class="index === active ? 'border-white text-white' : 'border-transparent text-slate-400 hover:text-white'"
+        @click="selectTab(index)"
       >
         {{ tab.label }}
-        <span class="ml-1 rounded bg-slate-100 px-1.5 text-xs text-slate-600">{{ tab.rows.length }}</span>
+        <span v-if="tab.rows?.length" class="ml-1 rounded bg-white/10 px-1.5 text-xs text-slate-300">{{ tab.rows.length }}</span>
       </button>
     </div>
 
+    <VehicleTree v-if="activeTab.key === 'tree'" embedded />
     <DataTable
-      :columns="config.tabs[active].columns"
+      v-else
+      :columns="activeTab.columns"
       :rows="rows"
-      :actions="config.actions"
+      :actions="tableActions"
       :primary="primary"
       @action="onAction"
       @primary="onPrimary"
-      @open="openRow"
     />
 
     <div

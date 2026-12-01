@@ -61,7 +61,7 @@ function save(key) {
 
 <template>
   <div class="space-y-3">
-    <p class="max-w-3xl text-sm text-slate-600">
+    <p class="max-w-3xl text-sm text-slate-300">
       Keys, webhook health and the gateways each supplier is allowed to use.
     </p>
 
@@ -90,7 +90,7 @@ function save(key) {
             <img :src="brands[key].icon" :alt="brands[key].name" class="h-5 w-5">
           </span>
           <span class="flex-1">
-            <span class="block font-semibold text-slate-800">{{ brands[key].name }}</span>
+            <span class="block font-semibold text-white">{{ brands[key].name }}</span>
             <span class="block text-xs text-slate-500">{{ brands[key].tagline }}</span>
           </span>
           <span class="pill pill-green">Connected</span>
@@ -99,7 +99,7 @@ function save(key) {
         <div class="space-y-3 p-4">
           <label v-for="field in brands[key].fields" :key="field.key" class="block">
             <span class="label">{{ field.label }}</span>
-            <input class="input" type="text" :value="field.value" :readonly="field.masked">
+            <input class="input" type="text" :value="field.value" :readonly="field.masked" :placeholder="field.label">
             <span class="form-text">{{ field.hint }}</span>
           </label>
 
@@ -113,7 +113,7 @@ function save(key) {
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-black/5 px-4 py-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/5 px-4 py-3">
           <button class="btn btn-light" type="button" @click="save(key)">Test connection</button>
           <div class="flex gap-2">
             <button class="btn btn-light" type="button" @click="remove(key)">Disconnect</button>
@@ -146,7 +146,7 @@ function save(key) {
           </thead>
           <tbody>
             <tr v-for="row in rows" :key="row.supplier">
-              <td class="font-medium text-slate-800">{{ row.supplier }}</td>
+              <td class="font-medium text-white">{{ row.supplier }}</td>
               <td>
                 <span class="pill" :class="row.stripe === 'Allowed' ? 'pill-green' : 'pill-grey'">{{ row.stripe }}</span>
               </td>
@@ -165,9 +165,9 @@ function save(key) {
     </p>
 
     <div v-if="picker" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @click.self="picker = false">
-      <div class="w-full max-w-md rounded-lg bg-white shadow-xl">
-        <div class="flex items-center justify-between border-b border-black/10 px-4 py-3">
-          <span class="font-semibold text-slate-800">Add payment gateway</span>
+      <div class="w-full max-w-md rounded-lg bg-[#171c24] shadow-xl">
+        <div class="flex items-center justify-between border-b border-white/10 px-4 py-3">
+          <span class="font-semibold text-white">Add payment gateway</span>
           <button class="icon-btn" type="button" aria-label="Close" @click="picker = false">
             <Icon name="x" :size="16" />
           </button>
@@ -177,14 +177,14 @@ function save(key) {
             v-for="key in available"
             :key="key"
             type="button"
-            class="flex w-full items-center gap-3 rounded-lg border border-black/10 p-3 text-left hover:border-brand hover:bg-orange-50/40"
+            class="flex w-full items-center gap-3 rounded-lg border border-white/10 p-3 text-left hover:border-white/40 hover:bg-white/5"
             @click="add(key)"
           >
             <span class="flex h-10 w-10 items-center justify-center rounded-lg" :style="{ background: brands[key].colour }">
               <img :src="brands[key].icon" :alt="brands[key].name" class="h-5 w-5">
             </span>
             <span>
-              <span class="block font-semibold text-slate-800">{{ brands[key].name }}</span>
+              <span class="block font-semibold text-white">{{ brands[key].name }}</span>
               <span class="block text-xs text-slate-500">{{ brands[key].tagline }}</span>
             </span>
           </button>

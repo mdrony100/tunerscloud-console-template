@@ -22,8 +22,9 @@ function setStatus(status) {
 
 function destroy() {
   if (!ticket.value) return;
+  if (!window.confirm(`Delete ticket ${ticket.value.ref}?`)) return;
   removeTicket(ticket.value.id);
-  router.push("/tickets");
+  router.push("/support");
 }
 
 const tone = {
@@ -46,20 +47,7 @@ const priorityTone = {
     v-if="ticket"
     class="space-y-3"
   >
-    <div class="flex flex-wrap items-start justify-between gap-3">
-      <div>
-        <p class="text-xs uppercase tracking-wide text-slate-500">
-          {{ ticket.ref }} · {{ ticket.supplier }}
-        </p>
-        <h1 class="text-xl font-semibold text-slate-800">
-          {{ ticket.subject }}
-        </h1>
-        <div class="mt-1 flex flex-wrap items-center gap-2 text-sm">
-          <span :class="['pill', tone[ticket.status] || 'pill-grey']">{{ ticket.status }}</span>
-          <span :class="['pill', priorityTone[ticket.priority] || 'pill-grey']">{{ ticket.priority }}</span>
-          <span class="text-slate-500">{{ ticket.category }} · assigned to {{ ticket.assignee }}</span>
-        </div>
-      </div>
+    <div class="flex flex-wrap items-center justify-end gap-3">
       <div class="flex items-center gap-2">
         <RouterLink
           :to="`/tickets/${ticket.id}/edit`"
@@ -103,7 +91,7 @@ const priorityTone = {
           <span class="font-semibold">Conversation</span>
           <span class="text-xs text-slate-500">{{ ticket.messages.length }} messages</span>
         </div>
-        <ol class="divide-y divide-black/5">
+        <ol class="divide-y divide-white/5">
           <li
             v-for="(message, index) in ticket.messages"
             :key="index"
@@ -111,18 +99,18 @@ const priorityTone = {
           >
             <span
               class="grid h-9 w-9 flex-none place-items-center rounded-full text-xs font-semibold"
-              :class="message.role === 'staff' ? 'bg-brand/10 text-brand' : 'bg-slate-100 text-slate-600'"
+              :class="message.role === 'staff' ? 'bg-white/10 text-white' : 'bg-white/5 text-slate-300'"
             >{{ message.from.slice(0, 2).toUpperCase() }}</span>
             <div class="min-w-0">
-              <p class="text-sm font-semibold text-slate-800">
+              <p class="text-sm font-semibold text-white">
                 {{ message.from }}
                 <span class="ml-2 text-xs font-normal text-slate-500">{{ message.role === "staff" ? "TunersCloud" : "Supplier" }} · {{ message.at }}</span>
               </p>
-              <p class="mt-1 whitespace-pre-line text-sm text-slate-600">{{ message.body }}</p>
+              <p class="mt-1 whitespace-pre-line text-sm text-slate-300">{{ message.body }}</p>
             </div>
           </li>
         </ol>
-        <div class="border-t border-black/10 p-4">
+        <div class="border-t border-white/10 p-4">
           <textarea
             v-model="reply"
             class="input h-24"
@@ -150,29 +138,29 @@ const priorityTone = {
         <div class="card-header">
           <span class="font-semibold">Details</span>
         </div>
-        <dl class="divide-y divide-black/5 text-sm">
+        <dl class="divide-y divide-white/5 text-sm">
           <div class="flex justify-between gap-3 px-4 py-2">
             <dt class="text-slate-500">Requester</dt>
-            <dd class="text-slate-800">{{ ticket.requester }}</dd>
+            <dd class="text-white">{{ ticket.requester }}</dd>
           </div>
           <div class="flex justify-between gap-3 px-4 py-2">
             <dt class="text-slate-500">Supplier</dt>
-            <dd class="text-slate-800">{{ ticket.supplier }}</dd>
+            <dd class="text-white">{{ ticket.supplier }}</dd>
           </div>
           <div class="flex justify-between gap-3 px-4 py-2">
             <dt class="text-slate-500">Category</dt>
-            <dd class="text-slate-800">{{ ticket.category }}</dd>
+            <dd class="text-white">{{ ticket.category }}</dd>
           </div>
           <div class="flex justify-between gap-3 px-4 py-2">
             <dt class="text-slate-500">Assignee</dt>
-            <dd class="text-slate-800">{{ ticket.assignee }}</dd>
+            <dd class="text-white">{{ ticket.assignee }}</dd>
           </div>
           <div class="flex justify-between gap-3 px-4 py-2">
             <dt class="text-slate-500">Updated</dt>
-            <dd class="text-slate-800">{{ ticket.updated }}</dd>
+            <dd class="text-white">{{ ticket.updated }}</dd>
           </div>
         </dl>
-        <div class="border-t border-black/10 p-4">
+        <div class="border-t border-white/10 p-4">
           <p class="label">Change status</p>
           <div class="flex flex-wrap gap-2">
             <button
@@ -180,7 +168,7 @@ const priorityTone = {
               :key="status"
               type="button"
               class="btn btn-light btn-sm"
-              :class="{ 'ring-1 ring-brand/40': ticket.status === status }"
+              :class="{ 'ring-1 ring-white/30': ticket.status === status }"
               @click="setStatus(status)"
             >
               {{ status }}
@@ -195,7 +183,7 @@ const priorityTone = {
     v-else
     class="card p-6 text-center"
   >
-    <p class="text-sm text-slate-600">That ticket no longer exists.</p>
+    <p class="text-sm text-slate-300">That ticket no longer exists.</p>
     <RouterLink
       to="/tickets"
       class="btn btn-brand mt-3 inline-flex"

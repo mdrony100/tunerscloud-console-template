@@ -2,7 +2,7 @@
 import Icon from "../components/Icon.vue";
 import { addons, plans } from "../data.js";
 
-const tone = { grey: "border-slate-200", brand: "border-brand ring-2 ring-brand/30", blue: "border-blue-200", green: "border-emerald-200" };
+const tone = { grey: "border-white/15", brand: "border-white/40 ring-2 ring-white/20", blue: "border-white/15", green: "border-white/15" };
 </script>
 
 <template>
@@ -11,21 +11,21 @@ const tone = { grey: "border-slate-200", brand: "border-brand ring-2 ring-brand/
       <div v-for="plan in plans" :key="plan.name" class="card flex flex-col" :class="tone[plan.tone]">
         <div class="card-body flex-1">
           <div class="flex items-center justify-between">
-            <h2 class="text-base font-semibold text-slate-800">{{ plan.name }}</h2>
+            <h2 class="text-base font-semibold text-white">{{ plan.name }}</h2>
             <span v-if="plan.featured" class="pill pill-orange">Most popular</span>
           </div>
           <p class="mt-1 text-xs text-slate-500">{{ plan.blurb }}</p>
-          <p class="mt-3 text-2xl font-bold text-slate-800">
+          <p class="mt-3 text-2xl font-bold text-white">
             <template v-if="plan.price">A${{ plan.price }}<span class="text-sm font-medium text-slate-500">/mo</span></template>
             <template v-else>Talk to us</template>
           </p>
-          <ul class="mt-3 space-y-1.5 text-sm text-slate-600">
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-300">
             <li v-for="line in plan.limits" :key="line" class="flex items-start gap-2">
               <span class="mt-0.5 text-emerald-600"><Icon name="check" :size="14" /></span>{{ line }}
             </li>
           </ul>
         </div>
-        <div class="flex gap-2 border-t border-black/10 p-3">
+        <div class="flex gap-2 border-t border-white/10 p-3">
           <button class="btn btn-light flex-1 justify-center" type="button"><Icon name="pencil" :size="14" /> Edit</button>
           <button class="btn btn-brand flex-1 justify-center" type="button">Limits</button>
         </div>
@@ -42,7 +42,7 @@ const tone = { grey: "border-slate-200", brand: "border-brand ring-2 ring-brand/
           <thead><tr><th>Add-on</th><th class="num">Price</th><th>Unit</th><th class="w-16" /></tr></thead>
           <tbody>
             <tr v-for="row in addons" :key="row.name">
-              <td class="font-medium text-slate-800">{{ row.name }}</td>
+              <td class="font-medium text-white">{{ row.name }}</td>
               <td class="num">{{ row.price }}</td>
               <td class="text-slate-500">{{ row.unit }}</td>
               <td>
@@ -60,18 +60,18 @@ const tone = { grey: "border-slate-200", brand: "border-brand ring-2 ring-brand/
         <div class="card-body space-y-3 text-sm">
           <label class="block">
             <span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Trial length</span>
-            <input class="w-full rounded-md border border-black/15 px-3 py-2" value="14 days">
+            <input class="input" value="14 days" placeholder="14 days">
           </label>
           <label class="block">
             <span class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Credit cap during trial</span>
-            <input class="w-full rounded-md border border-black/15 px-3 py-2" value="25 files">
+            <input class="input" value="25 files" placeholder="25 files">
           </label>
           <label class="flex items-center gap-2">
-            <input type="checkbox" checked class="h-4 w-4 accent-brand">
+            <input type="checkbox" checked class="h-4 w-4 accent-white">
             <span>Require a card before the trial starts</span>
           </label>
           <label class="flex items-center gap-2">
-            <input type="checkbox" class="h-4 w-4 accent-brand">
+            <input type="checkbox" class="h-4 w-4 accent-white">
             <span>Auto-suspend when the trial ends unpaid</span>
           </label>
           <button class="btn btn-brand" type="button">Save trial rules</button>

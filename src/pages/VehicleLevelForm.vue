@@ -56,23 +56,14 @@ function submit() {
   if (props.level !== "makes") payload.parentId = form.makeId || form.modelId || form.yearId;
 
   save(props.level, { ...payload, id: editingId });
-  router.push({ path: "/vehicle-data/tree", query: { tab: props.level } });
+  router.push({ path: "/vehicle-data", query: { tab: "tree", level: props.level } });
 }
 </script>
 
 <template>
   <div class="space-y-3">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 class="text-xl font-semibold text-slate-800">{{ editingId ? "Edit" : "New" }} {{ labels[level] }}</h1>
-        <p class="text-sm text-slate-500">
-          <template v-if="level === 'makes'">Makes have no dependency, they sit at the top of the catalogue.</template>
-          <template v-else-if="level === 'models'">A model belongs to one make.</template>
-          <template v-else-if="level === 'years'">A year or generation belongs to one make and model.</template>
-          <template v-else>An engine belongs to one make, model and year, and carries Stage 1 and Stage 2 figures.</template>
-        </p>
-      </div>
-      <RouterLink :to="{ path: '/vehicle-data/tree', query: { tab: level } }" class="btn btn-light"><Icon name="chevron" :size="15" /> Back</RouterLink>
+    <div class="flex justify-end">
+      <RouterLink :to="{ path: '/vehicle-data', query: { tab: 'tree', level } }" class="btn btn-light"><Icon name="chevron" :size="15" /> Back</RouterLink>
     </div>
 
     <div class="card">
@@ -100,7 +91,7 @@ function submit() {
         </label>
         <label class="block">
           <span class="label">Status</span>
-          <select v-model="form.status" class="input">
+          <select v-model="form.status" class="input" placeholder="Choose a status">
             <option>Active</option><option>Licensed</option><option>Example</option><option>Draft</option><option>Archived</option>
           </select>
         </label>
@@ -115,36 +106,36 @@ function submit() {
       <div class="card">
         <div class="card-header"><span class="font-semibold">Stock</span><span class="pill pill-grey">Factory</span></div>
         <div class="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
-          <label class="block"><span class="label">Power (hp)</span><input v-model.number="form.stockPower" class="input" type="number" min="0"></label>
-          <label class="block"><span class="label">Torque (Nm)</span><input v-model.number="form.stockTorque" class="input" type="number" min="0"></label>
+          <label class="block"><span class="label">Power (hp)</span><input v-model.number="form.stockPower" class="input" type="number" min="0" placeholder="184"></label>
+          <label class="block"><span class="label">Torque (Nm)</span><input v-model.number="form.stockTorque" class="input" type="number" min="0" placeholder="380"></label>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header"><span class="font-semibold">Stage 1</span><span class="pill pill-blue">Stage 1</span></div>
         <div class="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
-          <label class="block"><span class="label">Power (hp)</span><input v-model.number="form.stage1.power" class="input" type="number" min="0"></label>
-          <label class="block"><span class="label">Torque (Nm)</span><input v-model.number="form.stage1.torque" class="input" type="number" min="0"></label>
-          <label class="block"><span class="label">Gain power (hp)</span><input v-model.number="form.stage1.gainPower" class="input" type="number" min="0"></label>
-          <label class="block"><span class="label">Gain torque (Nm)</span><input v-model.number="form.stage1.gainTorque" class="input" type="number" min="0"></label>
+          <label class="block"><span class="label">Power (hp)</span><input v-model.number="form.stage1.power" class="input" type="number" min="0" placeholder="220"></label>
+          <label class="block"><span class="label">Torque (Nm)</span><input v-model.number="form.stage1.torque" class="input" type="number" min="0" placeholder="450"></label>
+          <label class="block"><span class="label">Gain power (hp)</span><input v-model.number="form.stage1.gainPower" class="input" type="number" min="0" placeholder="36"></label>
+          <label class="block"><span class="label">Gain torque (Nm)</span><input v-model.number="form.stage1.gainTorque" class="input" type="number" min="0" placeholder="70"></label>
         </div>
-        <div class="border-t border-black/5 px-4 py-3 text-sm text-slate-600">Tuned: <strong class="text-slate-800">{{ tuned(form.stage1).power }} hp</strong> · <strong class="text-slate-800">{{ tuned(form.stage1).torque }} Nm</strong></div>
+        <div class="border-t border-white/5 px-4 py-3 text-sm text-slate-300">Tuned: <strong class="text-white">{{ tuned(form.stage1).power }} hp</strong> · <strong class="text-white">{{ tuned(form.stage1).torque }} Nm</strong></div>
       </div>
 
       <div class="card">
         <div class="card-header"><span class="font-semibold">Stage 2</span><span class="pill pill-amber">Stage 2</span></div>
         <div class="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
-          <label class="block"><span class="label">Power (hp)</span><input v-model.number="form.stage2.power" class="input" type="number" min="0"></label>
-          <label class="block"><span class="label">Torque (Nm)</span><input v-model.number="form.stage2.torque" class="input" type="number" min="0"></label>
-          <label class="block"><span class="label">Gain power (hp)</span><input v-model.number="form.stage2.gainPower" class="input" type="number" min="0"></label>
-          <label class="block"><span class="label">Gain torque (Nm)</span><input v-model.number="form.stage2.gainTorque" class="input" type="number" min="0"></label>
+          <label class="block"><span class="label">Power (hp)</span><input v-model.number="form.stage2.power" class="input" type="number" min="0" placeholder="240"></label>
+          <label class="block"><span class="label">Torque (Nm)</span><input v-model.number="form.stage2.torque" class="input" type="number" min="0" placeholder="480"></label>
+          <label class="block"><span class="label">Gain power (hp)</span><input v-model.number="form.stage2.gainPower" class="input" type="number" min="0" placeholder="56"></label>
+          <label class="block"><span class="label">Gain torque (Nm)</span><input v-model.number="form.stage2.gainTorque" class="input" type="number" min="0" placeholder="100"></label>
         </div>
-        <div class="border-t border-black/5 px-4 py-3 text-sm text-slate-600">Tuned: <strong class="text-slate-800">{{ tuned(form.stage2).power }} hp</strong> · <strong class="text-slate-800">{{ tuned(form.stage2).torque }} Nm</strong></div>
+        <div class="border-t border-white/5 px-4 py-3 text-sm text-slate-300">Tuned: <strong class="text-white">{{ tuned(form.stage2).power }} hp</strong> · <strong class="text-white">{{ tuned(form.stage2).torque }} Nm</strong></div>
       </div>
     </template>
 
     <div class="flex justify-end gap-2">
-      <RouterLink :to="{ path: '/vehicle-data/tree', query: { tab: level } }" class="btn btn-light">Cancel</RouterLink>
+      <RouterLink :to="{ path: '/vehicle-data', query: { tab: 'tree', level } }" class="btn btn-light">Cancel</RouterLink>
       <button class="btn btn-brand" type="button" @click="submit">{{ editingId ? "Save changes" : `Create ${labels[level]}` }}</button>
     </div>
   </div>

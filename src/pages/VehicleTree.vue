@@ -1,15 +1,19 @@
 <script setup>
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import Icon from "../components/Icon.vue";
 import { tree, remove, makeName, modelName, yearName } from "../hierarchy.js";
 
+defineProps({ embedded: { type: Boolean, default: false } });
 const route = useRoute();
 const router = useRouter();
 const levels = ["makes", "models", "years", "engines"];
 const labels = { makes: "Make", models: "Model", years: "Year / generation", engines: "Engine" };
-const initial = ["makes", "models", "years", "engines"].includes(route.query.tab) ? route.query.tab : "makes";
+const initial = levels.includes(route.query.level) ? route.query.level : "makes";
 const active = ref(initial);
+watch(() => route.query.level, (value) => {
+  if (levels.includes(value)) active.value = value;
+});
 const flash = ref("");
 
 const rows = computed(() => {
@@ -34,6 +38,7 @@ function path(row) {
 }
 
 function drop(row) {
+  if (!window.confirm(`Delete “${row.name}”?`)) return;
   remove(active.value, row.id);
   flash.value = `${row.name} removed.`;
 }
@@ -43,25 +48,18 @@ function edit(row) { router.push(`/vehicle-data/${active.value}/${row.id}/edit`)
 
 <template>
   <div class="space-y-3">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 class="text-xl font-semibold text-slate-800">Makes & models</h1>
-        <p class="text-sm text-slate-500">Create each level of the vehicle tree, in dependency order.</p>
-      </div>
-      <div class="flex gap-2">
-        <RouterLink to="/vehicle-data" class="btn btn-light"><Icon name="chevron" :size="15" /> Catalogue</RouterLink>
-        <RouterLink class="btn btn-brand" :to="`/vehicle-data/${active}/new`"><Icon name="plus" :size="15" /> New {{ labels[active].toLowerCase() }}</RouterLink>
-      </div>
+    <div class="flex justify-end">
+      <RouterLink class="btn btn-brand" :to="`/vehicle-data/${active}/new`"><Icon name="plus" :size="15" /> New {{ labels[active].toLowerCase() }}</RouterLink>
     </div>
 
     <div class="card">
-      <div class="flex flex-wrap gap-1 border-b border-black/5 px-2 pt-2">
+      <div class="flex flex-wrap gap-1 border-b border-white/10 px-2 pt-2">
         <button
           v-for="level in levels"
           :key="level"
           type="button"
-          class="rounded-t px-3 py-2 text-sm font-medium"
-          :class="active === level ? 'border-b-2 border-[#f97316] text-[#f97316]' : 'text-slate-600 hover:text-slate-800'"
+          class="rounded-t border-b-2 px-3 py-2 text-sm font-medium"
+          :class="active === level ? 'border-white text-white' : 'border-transparent text-slate-400 hover:text-white'"
           @click="active = level"
         >
           {{ labels[level] }}s <span class="ml-1 text-xs text-slate-400">{{ tree[level].length }}</span>
@@ -84,16 +82,18 @@ function edit(row) { router.push(`/vehicle-data/${active.value}/${row.id}/edit`)
           </thead>
           <tbody>
             <tr v-for="row in rows" :key="row.id">
-              <td class="font-medium text-slate-800">{{ row.name }}</td>
+              <td class="font-medium text-white">{{ row.name }}</td>
               <td v-if="active !== 'makes'" class="text-slate-500">{{ path(row) }}</td>
               <td v-if="active === 'engines'">{{ row.stockPower }} hp / {{ row.stockTorque }} Nm</td>
               <td v-if="active === 'engines'">{{ row.stage1?.power }} hp / {{ row.stage1?.torque }} Nm <span class="text-slate-500">(+{{ row.stage1?.gainPower }} / +{{ row.stage1?.gainTorque }})</span></td>
               <td v-if="active === 'engines'">{{ row.stage2?.power }} hp / {{ row.stage2?.torque }} Nm <span class="text-slate-500">(+{{ row.stage2?.gainPower }} / +{{ row.stage2?.gainTorque }})</span></td>
-              <td v-if="active !== 'engines'" class="text-slate-600">{{ childCount(active, row.id) }}</td>
+              <td v-if="active !== 'engines'" class="text-slate-300">{{ childCount(active, row.id) }}</td>
               <td><span class="pill" :class="row.status === 'Archived' ? 'pill-red' : 'pill-green'">{{ row.status }}</span></td>
               <td class="text-right">
-                <button class="btn btn-light btn-sm" type="button" title="Edit" @click="edit(row)"><Icon name="pencil" :size="15" /></button>
-                <button class="btn btn-light btn-sm ml-1" type="button" title="Delete" @click="drop(row)"><Icon name="trash" :size="15" /></button>
+                <div class="flex justify-end gap-0.5">
+                  <button class="icon-btn" type="button" title="Edit" aria-label="Edit" @click="edit(row)"><Icon name="pencil" :size="15" /></button>
+                  <button class="icon-btn is-danger" type="button" title="Delete" aria-label="Delete" @click="drop(row)"><Icon name="trash" :size="15" /></button>
+                </div>
               </td>
             </tr>
             <tr v-if="!rows.length"><td :colspan="active === 'engines' ? 7 : 5" class="px-4 py-6 text-center text-sm text-slate-500">Nothing here yet. Use New {{ labels[active].toLowerCase() }}.</td></tr>

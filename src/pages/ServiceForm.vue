@@ -31,20 +31,14 @@ function save() {
     ? { pack: form.name.trim(), credits: Number(form.credits || 0), price: form.price, status: form.status, description: form.description }
     : { service: form.name.trim(), group: form.group, suggested: form.suggested, suppliers: Number(form.suppliers || 0), status: form.status, description: form.description };
   const id = saveRecord(store, editingId, { ...payload, id: editingId || payload[isPackage ? "pack" : "service"] });
-  router.push("/catalogue");
+  router.push(isPackage ? { path: "/wallets", query: { tab: "credit-packages" } } : "/catalogue");
 }
 </script>
 
 <template>
   <div class="space-y-3">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 class="text-xl font-semibold text-slate-800">{{ editingId ? "Edit" : "New" }} {{ isPackage ? "credit package" : "service" }}</h1>
-        <p class="text-sm text-slate-500">
-          {{ isPackage ? "Suppliers buy credits in these bundles." : "Suppliers copy this into their own price list." }}
-        </p>
-      </div>
-      <RouterLink to="/catalogue" class="btn btn-light"><Icon name="chevron" :size="15" /> Back to catalogue</RouterLink>
+    <div class="flex justify-end">
+      <RouterLink :to="isPackage ? { path: '/wallets', query: { tab: 'credit-packages' } } : '/catalogue'" class="btn btn-light"><Icon name="chevron" :size="15" /> Back</RouterLink>
     </div>
 
     <div class="card">
@@ -59,7 +53,7 @@ function save() {
         <template v-if="!isPackage">
           <label class="block">
             <span class="label">Group</span>
-            <select v-model="form.group" class="input">
+            <select v-model="form.group" class="input" placeholder="Choose a group">
               <option>Performance</option><option>Diagnostics</option><option>Emissions</option><option>Gearbox</option><option>Other</option>
             </select>
           </label>
@@ -69,14 +63,14 @@ function save() {
           </label>
           <label class="block">
             <span class="label">Suppliers using</span>
-            <input v-model.number="form.suppliers" class="input" type="number" min="0">
+            <input v-model.number="form.suppliers" class="input" type="number" min="0" placeholder="0">
           </label>
         </template>
 
         <template v-else>
           <label class="block">
             <span class="label">Credits</span>
-            <input v-model.number="form.credits" class="input" type="number" min="1">
+            <input v-model.number="form.credits" class="input" type="number" min="1" placeholder="50">
           </label>
           <label class="block">
             <span class="label">Price</span>
@@ -86,7 +80,7 @@ function save() {
 
         <label class="block">
           <span class="label">Status</span>
-          <select v-model="form.status" class="input">
+          <select v-model="form.status" class="input" placeholder="Choose a status">
             <option>Active</option><option>Review</option><option>Archived</option>
           </select>
         </label>
@@ -98,7 +92,7 @@ function save() {
     </div>
 
     <div class="flex justify-end gap-2">
-      <RouterLink to="/catalogue" class="btn btn-light">Cancel</RouterLink>
+      <RouterLink :to="isPackage ? { path: '/wallets', query: { tab: 'credit-packages' } } : '/catalogue'" class="btn btn-light">Cancel</RouterLink>
       <button class="btn btn-brand" type="button" @click="save">{{ editingId ? "Save changes" : "Create" }}</button>
     </div>
   </div>

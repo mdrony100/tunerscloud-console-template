@@ -35,11 +35,7 @@ function save() {
 
 <template>
   <div class="space-y-3">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 class="text-xl font-semibold text-slate-800">{{ editingId ? "Edit" : "New" }} {{ isEntry ? "changelog entry" : "announcement" }}</h1>
-        <p class="text-sm text-slate-500">{{ isEntry ? "Short release notes shown in the supplier changelog." : "Broadcast a banner, in-app message or email to suppliers and dealers." }}</p>
-      </div>
+    <div class="flex justify-end">
       <RouterLink to="/announcements" class="btn btn-light"><Icon name="chevron" :size="15" /> Back to announcements</RouterLink>
     </div>
 
@@ -53,25 +49,25 @@ function save() {
         </label>
         <label class="block">
           <span class="label">Status</span>
-          <select v-model="form.status" class="input">
+          <select v-model="form.status" class="input" placeholder="Choose a status">
             <option>Draft</option><option>Scheduled</option><option>Published</option><option>Withdrawn</option>
           </select>
         </label>
         <label class="block">
           <span class="label">{{ isEntry ? "Visible to" : "Audience" }}</span>
-          <select v-model="form.audience" class="input">
+          <select v-model="form.audience" class="input" placeholder="Choose an audience">
             <option>All suppliers</option><option>Suppliers with widgets</option><option>Dealers</option><option>Everyone</option>
           </select>
         </label>
         <label v-if="!isEntry" class="block">
           <span class="label">Channel</span>
-          <select v-model="form.channel" class="input">
+          <select v-model="form.channel" class="input" placeholder="Choose a channel">
             <option>Banner + email</option><option>In-app</option><option>Email</option><option>Banner</option>
           </select>
         </label>
         <label class="block">
           <span class="label">{{ isEntry ? "Date" : "Send date" }}</span>
-          <input v-model="form.sent" class="input" type="date">
+          <input v-model="form.sent" class="input" type="date" placeholder="YYYY-MM-DD">
         </label>
         <label class="block lg:col-span-3">
           <span class="label">Body</span>

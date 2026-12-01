@@ -33,20 +33,16 @@ onMounted(() => {
 });
 
 function remove() {
+  if (!item.value || !window.confirm("Delete this record?")) return;
   removeRecord(store.value, item.value.id);
   router.push("/legal");
 }
 </script>
 
 <template>
-  <div v-if="!item" class="card p-6 text-sm text-slate-600">That record no longer exists.</div>
+  <div v-if="!item" class="card p-6 text-sm text-slate-300">That record no longer exists.</div>
   <div v-else class="space-y-3">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">System</p>
-        <h1 class="text-xl font-semibold text-slate-800">{{ isRequest ? item.who : item.page }}</h1>
-        <p class="text-sm text-slate-500">{{ isRequest ? `${item.kind} request · due ${item.due}` : `${item.version} · updated ${item.updated}` }}</p>
-      </div>
+    <div class="flex flex-wrap items-center justify-end gap-3">
       <div class="flex gap-2">
         <RouterLink to="/legal" class="btn btn-light"><Icon name="chevron" :size="15" /> Back</RouterLink>
         <button class="btn btn-light" type="button" @click="download"><Icon name="download" :size="15" /> Export</button>
@@ -56,20 +52,20 @@ function remove() {
 
     <div class="grid gap-3 sm:grid-cols-3">
       <div class="card p-4"><p class="text-xs uppercase text-slate-500">Status</p><p class="mt-1"><span class="pill" :class="item.status === 'Published' || item.status === 'Completed' ? 'pill-green' : item.status === 'Draft' || item.status === 'Pending' ? 'pill-amber' : 'pill-grey'">{{ item.status }}</span></p></div>
-      <div class="card p-4"><p class="text-xs uppercase text-slate-500">{{ isRequest ? "Type" : "Version" }}</p><p class="text-sm font-medium text-slate-800">{{ isRequest ? item.kind : item.version }}</p></div>
-      <div class="card p-4"><p class="text-xs uppercase text-slate-500">{{ isRequest ? "Due" : "Updated" }}</p><p class="text-sm font-medium text-slate-800">{{ isRequest ? item.due : item.updated }}</p></div>
+      <div class="card p-4"><p class="text-xs uppercase text-slate-500">{{ isRequest ? "Type" : "Version" }}</p><p class="text-sm font-medium text-white">{{ isRequest ? item.kind : item.version }}</p></div>
+      <div class="card p-4"><p class="text-xs uppercase text-slate-500">{{ isRequest ? "Due" : "Updated" }}</p><p class="text-sm font-medium text-white">{{ isRequest ? item.due : item.updated }}</p></div>
     </div>
 
     <div class="card">
       <div class="card-header"><span class="font-semibold">{{ isRequest ? "Request details" : "Preview" }}</span></div>
       <div class="p-4">
-        <div v-if="isRequest" class="space-y-2 text-sm text-slate-700">
+        <div v-if="isRequest" class="space-y-2 text-sm text-slate-200">
           <p><span class="text-slate-500">Requester:</span> {{ item.who }}</p>
           <p><span class="text-slate-500">Right exercised:</span> {{ item.kind }}</p>
           <p><span class="text-slate-500">Deadline:</span> {{ item.due }} (30 days from receipt)</p>
           <p><span class="text-slate-500">What we hold:</span> account, invoices, job history and support threads for this supplier or dealer.</p>
         </div>
-        <div v-else class="max-h-96 overflow-auto rounded-lg border border-black/5 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+        <div v-else class="max-h-96 overflow-auto rounded-lg border border-white/5 bg-white/5 p-4 text-sm leading-6 text-slate-200">
           <p v-if="!item.body" class="text-slate-500">No copy written yet. Use Edit to paste the page text.</p>
           <p v-else class="whitespace-pre-line">{{ item.body }}</p>
         </div>

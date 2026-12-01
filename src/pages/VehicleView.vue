@@ -23,14 +23,9 @@ const sample = computed(() => {
 </script>
 
 <template>
-  <div v-if="!make" class="card p-6 text-sm text-slate-600">That make is no longer in the catalogue.</div>
+  <div v-if="!make" class="card p-6 text-sm text-slate-300">That make is no longer in the catalogue.</div>
   <div v-else class="space-y-3">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Platform</p>
-        <h1 class="text-xl font-semibold text-slate-800">{{ make.make }}</h1>
-        <p class="text-sm text-slate-500">{{ make.models }} models · {{ make.engines }} engines · {{ make.stages }} stages</p>
-      </div>
+    <div class="flex flex-wrap items-center justify-end gap-3">
       <div class="flex gap-2">
         <RouterLink class="btn btn-light" to="/vehicle-data"><Icon name="chevron" :size="15" /> Back</RouterLink>
         <RouterLink class="btn btn-brand" :to="`/vehicle-data/${make.id}/edit`"><Icon name="pencil" :size="15" /> Edit make</RouterLink>
@@ -52,7 +47,7 @@ const sample = computed(() => {
           <tbody>
             <tr v-for="row in sample" :key="row.model">
               <td class="font-medium">{{ row.model }}</td>
-              <td><code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs">{{ row.generation }}</code></td>
+              <td><code class="rounded bg-white/10 px-1.5 py-0.5 text-xs">{{ row.generation }}</code></td>
               <td>{{ row.engines }}</td>
               <td>{{ row.stages }}</td>
               <td class="text-slate-500">{{ row.updated }}</td>

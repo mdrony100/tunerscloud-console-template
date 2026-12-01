@@ -18,20 +18,16 @@ function setStatus(status) {
   saveRecord("flags", flag.value.id, { status, rollout: status === "On" ? "100%" : flag.value.rollout });
 }
 function remove() {
+  if (!flag.value || !window.confirm(`Delete “${flag.value.flag}”?`)) return;
   removeRecord("flags", flag.value.id);
   router.push("/flags");
 }
 </script>
 
 <template>
-  <div v-if="!flag" class="card p-6 text-sm text-slate-600">That flag no longer exists.</div>
+  <div v-if="!flag" class="card p-6 text-sm text-slate-300">That flag no longer exists.</div>
   <div v-else class="space-y-3">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Platform</p>
-        <h1 class="font-mono text-xl font-semibold text-slate-800">{{ flag.flag }}</h1>
-        <p class="text-sm text-slate-500">{{ flag.description || 'No description yet.' }}</p>
-      </div>
+    <div class="flex flex-wrap items-center justify-end gap-3">
       <div class="flex gap-2">
         <RouterLink to="/flags" class="btn btn-light"><Icon name="chevron" :size="15" /> Back</RouterLink>
         <RouterLink class="btn btn-brand" :to="`/flags/${flag.id}/edit`"><Icon name="pencil" :size="15" /> Edit rollout</RouterLink>
@@ -41,7 +37,7 @@ function remove() {
     <div class="grid gap-3 sm:grid-cols-4">
       <div class="card p-4"><p class="text-xs uppercase text-slate-500">Status</p><p class="mt-1"><span class="pill" :class="flag.status === 'On' ? 'pill-green' : flag.status === 'Beta' ? 'pill-amber' : 'pill-grey'">{{ flag.status }}</span></p></div>
       <div class="card p-4"><p class="text-xs uppercase text-slate-500">Rollout</p><p class="text-2xl font-semibold">{{ flag.rollout }}</p></div>
-      <div class="card p-4"><p class="text-xs uppercase text-slate-500">Plans</p><p class="text-sm font-medium text-slate-800">{{ flag.plans }}</p></div>
+      <div class="card p-4"><p class="text-xs uppercase text-slate-500">Plans</p><p class="text-sm font-medium text-white">{{ flag.plans }}</p></div>
       <div class="card p-4"><p class="text-xs uppercase text-slate-500">Suppliers in scope</p><p class="text-2xl font-semibold">{{ flag.suppliers }}</p></div>
     </div>
 
@@ -53,7 +49,7 @@ function remove() {
         <button class="btn btn-light" type="button" @click="setStatus('Off')">Switch off</button>
         <button class="btn btn-light text-red-600" type="button" @click="remove">Delete flag</button>
       </div>
-      <p v-if="flag.notes" class="border-t border-black/5 px-4 py-3 text-sm text-slate-600">{{ flag.notes }}</p>
+      <p v-if="flag.notes" class="border-t border-white/5 px-4 py-3 text-sm text-slate-300">{{ flag.notes }}</p>
     </div>
 
     <div class="card">

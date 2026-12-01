@@ -173,16 +173,16 @@ records.vehicles = tree.engines.map((row) => ({
 records.flags = (allPages.flags?.tabs?.[0]?.rows ?? []).map((row) => ({
   ...row,
   id: row.flag,
-  description: "Rolled out from the super admin console.",
+  description: "Rolled out from the TunersCloud console.",
 }));
 
 records.services = (allPages.catalogue?.tabs?.[0]?.rows ?? []).map((row) => ({ ...row, id: row.service }));
-records.packages = (allPages.catalogue?.tabs?.[1]?.rows ?? []).map((row) => ({ ...row, id: row.pack }));
+records.packages = (allPages.wallets?.tabs?.find((tab) => tab.key === "credit-packages")?.rows ?? []).map((row) => ({ ...row, id: row.id || row.pack }));
 
 records.announcements = (allPages.announcements?.tabs?.[0]?.rows ?? []).map((row) => ({
   ...row,
   id: row.title,
-  body: "Rolled out from the super admin console.",
+  body: "Rolled out from the TunersCloud console.",
 }));
 records.changelog = (allPages.announcements?.tabs?.[1]?.rows ?? []).map((row) => ({
   ...row,
@@ -197,6 +197,6 @@ records.taxRules = (allPages.localisation?.tabs?.[2]?.rows ?? []).map((row) => (
 records.policies = (allPages.legal?.tabs?.[0]?.rows ?? []).map((row) => ({
   ...row,
   id: `${row.page}-${row.version}`,
-  body: `${row.page} (${row.version}). Published from the super admin console.`,
+  body: `${row.page} (${row.version}). Published from the TunersCloud console.`,
 }));
 records.gdpr = (allPages.legal?.tabs?.[1]?.rows ?? []).map((row) => ({ ...row, id: row.who }));

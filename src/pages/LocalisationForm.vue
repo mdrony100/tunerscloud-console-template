@@ -42,15 +42,7 @@ function save() {
 
 <template>
   <div class="space-y-3">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 class="text-xl font-semibold text-slate-800">Edit {{ title }}</h1>
-        <p class="text-sm text-slate-500">
-          <template v-if="kind === 'currency'">Rate is how many AUD one unit of this currency is worth.</template>
-          <template v-else-if="kind === 'language'">Coverage is how much of the portal and widget strings are translated.</template>
-          <template v-else>Applied to supplier invoices and dealer receipts in this country.</template>
-        </p>
-      </div>
+    <div class="flex justify-end">
       <RouterLink to="/localisation" class="btn btn-light"><Icon name="chevron" :size="15" /> Back</RouterLink>
     </div>
 
@@ -75,7 +67,7 @@ function save() {
 
         <label v-if="kind === 'currency'" class="block">
           <span class="label">Rate to AUD</span>
-          <input v-model.number="form.rate" class="input" type="number" step="0.0001" min="0">
+          <input v-model.number="form.rate" class="input" type="number" step="0.0001" min="0" placeholder="1.93">
           <span class="help">1 unit of this currency in AUD.</span>
         </label>
         <label v-if="kind === 'language'" class="block">
@@ -88,14 +80,14 @@ function save() {
         </label>
         <label v-if="kind === 'tax'" class="block">
           <span class="label">Scheme</span>
-          <select v-model="form.scheme" class="input">
+          <select v-model="form.scheme" class="input" placeholder="Choose…">
             <option>GST</option><option>VAT</option><option>Sales tax</option><option>None</option>
           </select>
         </label>
 
         <label class="block">
           <span class="label">Status</span>
-          <select v-model="form.status" class="input">
+          <select v-model="form.status" class="input" placeholder="Choose…">
             <option>Active</option><option>Review</option><option>Paused</option><option>Draft</option>
           </select>
         </label>
@@ -103,7 +95,7 @@ function save() {
           <span class="label">Updated</span>
           <input v-model="form.updated" class="input" type="text" placeholder="Today 06:00">
         </label>
-        <label v-if="kind === 'currency'" class="flex items-center gap-2 pt-5 text-sm text-slate-700">
+        <label v-if="kind === 'currency'" class="flex items-center gap-2 pt-5 text-sm text-slate-200">
           <input v-model="form.autoUpdate" type="checkbox" class="checkbox">
           Sync rate automatically every morning
         </label>

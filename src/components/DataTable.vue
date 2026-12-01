@@ -11,6 +11,16 @@ const props = defineProps({
 });
 
 const emit = defineEmits(["action", "open", "primary"]);
+
+function run(row, action) {
+  const destructive = action.icon === "trash" || action.tone === "danger";
+  if (destructive) {
+    const label = row.company || row.name || row.supplier || row.dealer || row.make || row.subject || row.title || row.code || row.flag || row.service || row.pack || "this record";
+    const verb = action.label || "Delete";
+    if (!window.confirm(`${verb} “${label}”?`)) return;
+  }
+  emit("action", { row, action });
+}
 const q = ref("");
 const status = ref("all");
 const page = ref(1);
@@ -57,16 +67,16 @@ function pill(value) {
             v-model="q"
             type="search"
             placeholder="Search…"
-            class="w-56 rounded-md border border-black/15 bg-white py-1.5 pl-8 pr-3 text-sm outline-none focus:border-brand"
+            class="w-56 rounded-md border border-white/15 bg-[#171c24] py-1.5 pl-8 pr-3 text-sm outline-none focus:border-white/40"
             @input="page = 1"
           >
         </label>
         <select
           v-if="statuses.length"
           v-model="status"
-          class="rounded-md border border-black/15 bg-white px-2 py-1.5 text-sm outline-none focus:border-brand"
+          class="rounded-md border border-white/15 bg-[#171c24] px-2 py-1.5 text-sm outline-none focus:border-white/40"
           @change="page = 1"
-        >
+         placeholder="Choose…">
           <option value="all">All statuses</option>
           <option v-for="s in statuses" :key="s" :value="s">{{ s }}</option>
         </select>
@@ -94,17 +104,17 @@ function pill(value) {
             <td v-for="col in columns" :key="col.key" :class="{ num: col.type === 'num' }">
               <span v-if="col.type === 'status'" :class="pill(row[col.key])">{{ row[col.key] }}</span>
               <span v-else-if="col.type === 'sub'" class="block">
-                <span class="block font-semibold text-slate-800">{{ row[col.key] }}</span>
+                <span class="block font-semibold text-white">{{ row[col.key] }}</span>
                 <span class="block text-xs text-slate-500">{{ row[col.sub] }}</span>
               </span>
-              <code v-else-if="col.type === 'mono'" class="rounded bg-slate-100 px-1.5 py-0.5 text-xs text-slate-700">{{ row[col.key] }}</code>
+              <code v-else-if="col.type === 'mono'" class="rounded bg-white/10 px-1.5 py-0.5 text-xs text-slate-200">{{ row[col.key] }}</code>
               <span v-else>{{ row[col.key] }}</span>
             </td>
             <td v-if="actions.length">
               <div class="flex items-center justify-end gap-0.5">
                 <button
                   v-for="action in actions"
-                  @click="emit('action', { row, action })"
+                  @click="run(row, action)"
                   :key="action.label"
                   class="icon-btn"
                   :class="{ 'is-danger': action.tone === 'danger' }"
@@ -126,7 +136,7 @@ function pill(value) {
       </table>
     </div>
 
-    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-black/10 px-4 py-3 text-sm text-slate-600">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-4 py-3 text-sm text-slate-300">
       <span>{{ filtered.length }} records</span>
       <div class="flex items-center gap-1">
         <button class="btn btn-light" type="button" :disabled="page === 1" @click="page = Math.max(1, page - 1)">Previous</button>

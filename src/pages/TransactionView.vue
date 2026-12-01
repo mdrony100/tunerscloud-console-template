@@ -32,11 +32,6 @@ onMounted(() => {
 <template>
   <div class="space-y-3">
     <div class="flex flex-wrap items-center justify-between gap-2 print:hidden">
-      <div>
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Billing</p>
-        <h1 class="text-xl font-semibold text-slate-800">Transaction <span class="font-mono text-base">{{ ref }}</span></h1>
-        <p class="text-sm text-slate-500">Charge, refund or payout as recorded by the gateway.</p>
-      </div>
       <div class="flex items-center gap-2">
         <RouterLink class="btn btn-light" to="/transactions"><Icon name="chevron" :size="15" /> Back</RouterLink>
         <button class="btn btn-light" type="button" @click="retry"><Icon name="refresh" :size="15" /> Retry</button>
@@ -56,11 +51,11 @@ onMounted(() => {
           <div class="flex items-start justify-between border-b border-slate-100 pb-3">
             <div>
               <p class="text-xs uppercase tracking-wide text-slate-500">Amount</p>
-              <p class="text-2xl font-semibold text-slate-800">{{ money(tx.amount) }}</p>
+              <p class="text-2xl font-semibold text-white">{{ money(tx.amount) }}</p>
               <p class="text-xs text-slate-500">{{ tx.kind }} · {{ tx.when }}</p>
             </div>
             <div class="text-right text-xs text-slate-500">
-              <p class="font-semibold text-slate-700">TunersCloud Pty Ltd</p>
+              <p class="font-semibold text-slate-200">TunersCloud Pty Ltd</p>
               <p>ABN 00 000 000 000</p>
               <p>support@tunerscloud.com</p>
             </div>

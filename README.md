@@ -1,6 +1,6 @@
-# TunersCloud · Super admin panel (template)
+# TunersCloud Console (template)
 
-A standalone super admin template for [tunerscloud.com](https://tunerscloud.com), built with Vue 3, Vite and **Tailwind CSS v4**, laid out the AdminLTE 4 way: fixed header, collapsible sidebar with a filter box, page header, content cards and a footer with version.
+A standalone console template for [tunerscloud.com](https://tunerscloud.com), built with Vue 3, Vite and **Tailwind CSS v4**: fixed header, collapsible sidebar with a filter box, page header, content cards and a footer with version.
 
 Demo data only. No backend, no auth — it is the panel shell and the ten screens, ready to wire to the real API.
 
@@ -47,6 +47,6 @@ public/brand/           logo.png, icon.png
 
 ## Design notes
 
-- Brand orange `#f97316`, AdminLTE ink `#343a40`, canvas `#f4f6f9`.
+- Brand orange `#f97316` is used for backgrounds only (active sidebar pill, primary buttons, avatar, logo). The canvas, cards, tables and inputs stay dark.
 - Status pills: green (active, paid, verified), amber (trial, pending, review), red (past due, failed, stuck), grey (suspended, expired).
 - Sidebar collapses to an off-canvas drawer below 1024px.

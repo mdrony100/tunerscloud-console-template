@@ -43,11 +43,7 @@ function save() {
 
 <template>
   <div class="space-y-3">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 class="text-xl font-semibold text-slate-800">{{ editingId ? "Edit" : "New" }} {{ isRequest ? "GDPR request" : "policy version" }}</h1>
-        <p class="text-sm text-slate-500">{{ isRequest ? "Log an export, deletion or rectification request and track its deadline." : "Publish a new version of a legal page. Old versions stay in the list." }}</p>
-      </div>
+    <div class="flex justify-end">
       <RouterLink to="/legal" class="btn btn-light"><Icon name="chevron" :size="15" /> Back to legal</RouterLink>
     </div>
 
@@ -57,7 +53,7 @@ function save() {
         <template v-if="!isRequest">
           <label class="block">
             <span class="label">Page</span>
-            <select v-model="form.page" class="input">
+            <select v-model="form.page" class="input" placeholder="Choose…">
               <option>Terms of service</option><option>Privacy policy</option><option>Refund policy</option>
               <option>Cookie notice</option><option>Acceptable use</option><option>Supplier agreement</option>
             </select>
@@ -69,7 +65,7 @@ function save() {
           </label>
           <label class="block">
             <span class="label">Updated</span>
-            <input v-model="form.updated" class="input" type="date">
+            <input v-model="form.updated" class="input" type="date" placeholder="YYYY-MM-DD">
           </label>
         </template>
 
@@ -81,19 +77,19 @@ function save() {
           </label>
           <label class="block">
             <span class="label">Type</span>
-            <select v-model="form.kind" class="input">
+            <select v-model="form.kind" class="input" placeholder="Choose…">
               <option>Export</option><option>Delete</option><option>Rectify</option><option>Restrict</option>
             </select>
           </label>
           <label class="block">
             <span class="label">Due</span>
-            <input v-model="form.due" class="input" type="date">
+            <input v-model="form.due" class="input" type="date" placeholder="YYYY-MM-DD">
           </label>
         </template>
 
         <label class="block">
           <span class="label">Status</span>
-          <select v-model="form.status" class="input">
+          <select v-model="form.status" class="input" placeholder="Choose…">
             <option v-if="isRequest">Pending</option><option v-if="isRequest">In progress</option>
             <option v-if="isRequest">Completed</option><option v-if="isRequest">Rejected</option>
             <option v-if="!isRequest">Draft</option><option v-if="!isRequest">Published</option>

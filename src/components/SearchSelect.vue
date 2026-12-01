@@ -56,17 +56,17 @@ onBeforeUnmount(() => document.removeEventListener("mousedown", onDocClick));
       @keydown.enter.prevent="show"
       @keydown.space.prevent="show"
     >
-      <span :class="label ? 'text-slate-800' : 'text-slate-400'">{{ label || placeholder }}</span>
+      <span :class="label ? 'text-white' : 'text-slate-400'">{{ label || placeholder }}</span>
       <span class="text-slate-400">▾</span>
     </div>
-    <div v-if="open" class="absolute z-30 mt-1 w-full overflow-hidden rounded-md border border-[#ced4da] bg-white shadow-lg">
-      <input v-model="query" class="w-full border-0 border-b border-black/5 px-3 py-2 text-sm outline-none" placeholder="Search…" autofocus>
+    <div v-if="open" class="absolute z-30 mt-1 w-full overflow-hidden rounded-md border border-[#ced4da] bg-[#171c24] shadow-lg">
+      <input v-model="query" class="w-full border-0 border-b border-white/5 px-3 py-2 text-sm outline-none" placeholder="Search…" autofocus>
       <ul class="max-h-56 overflow-y-auto py-1 text-sm">
         <li
           v-for="option in filtered"
           :key="option.value"
-          class="cursor-pointer px-3 py-2 hover:bg-[#fff7ed]"
-          :class="{ 'bg-[#fff7ed] font-semibold text-[#f97316]': option.value === modelValue }"
+          class="cursor-pointer px-3 py-2 hover:bg-white/10"
+          :class="{ 'bg-white/10 font-semibold text-white': option.value === modelValue }"
           @click="choose(option)"
         >
           {{ option.label }}

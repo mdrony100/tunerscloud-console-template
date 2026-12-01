@@ -77,8 +77,7 @@ export const pages = {
   },
   dealers: {
     intro: "Every dealer across every supplier. One search, one status, one owner.",
-    primary: { label: "Invite dealer", icon: "plus" },
-    actions: [{ icon: "eye", label: "View" }, { icon: "pencil", label: "Edit credits" }, { icon: "trash", label: "Disable", tone: "danger" }],
+    actions: [{ icon: "eye", label: "View" }],
     tabs: [
       {
         label: "All dealers",
@@ -140,9 +139,9 @@ export const pages = {
     ],
   },
   billing: {
-    intro: "Stripe subscriptions, invoices, dunning and coupons in one place.",
-    primary: { label: "New invoice", icon: "plus" },
-    actions: [{ icon: "eye", label: "Open" }, { icon: "download", label: "Download PDF" }, { icon: "refresh", label: "Retry payment" }],
+    intro: "Stripe subscriptions and failed-payment dunning.",
+    primary: { label: "New subscription", icon: "plus" },
+    actions: [{ icon: "eye", label: "Open" }, { icon: "pencil", label: "Edit" }, { icon: "refresh", label: "Retry payment" }],
     tabs: [
       {
         label: "Subscriptions",
@@ -161,22 +160,6 @@ export const pages = {
         ],
       },
       {
-        label: "Invoices",
-        columns: [
-          { key: "number", label: "Invoice", type: "mono" },
-          { key: "supplier", label: "Supplier" },
-          { key: "amount", label: "Amount", type: "num" },
-          { key: "status", label: "Status", type: "status" },
-          { key: "issued", label: "Issued" },
-        ],
-        rows: [
-          { number: "INV-2026-0481", supplier: "Zen Tune", amount: money(199), status: "Paid", issued: "12 Nov 2026" },
-          { number: "INV-2026-0480", supplier: "Torque Lab", amount: money(99), status: "Paid", issued: "03 Nov 2026" },
-          { number: "INV-2026-0479", supplier: "Diesel Dynamics", amount: money(49), status: "Past due", issued: "28 Oct 2026" },
-          { number: "INV-2026-0478", supplier: "Highline Motorsport", amount: money(199), status: "Refunded", issued: "02 Oct 2026" },
-        ],
-      },
-      {
         label: "Failed payments",
         columns: [
           { key: "supplier", label: "Supplier" },
@@ -188,21 +171,6 @@ export const pages = {
         rows: [
           { supplier: "Diesel Dynamics", amount: money(49), reason: "card_declined", attempts: 3, status: "Final notice" },
           { supplier: "Map Masters", amount: money(49), reason: "insufficient_funds", attempts: 1, status: "Retrying" },
-        ],
-      },
-      {
-        label: "Coupons",
-        columns: [
-          { key: "code", label: "Code", type: "mono" },
-          { key: "discount", label: "Discount" },
-          { key: "uses", label: "Uses", type: "num" },
-          { key: "status", label: "Status", type: "status" },
-          { key: "expires", label: "Expires" },
-        ],
-        rows: [
-          { code: "LAUNCH25", discount: "25% for 3 months", uses: 41, status: "Active", expires: "31 Dec 2026" },
-          { code: "PILOT50", discount: "50% first month", uses: 4, status: "Active", expires: "31 Jan 2027" },
-          { code: "SUMMER10", discount: "10% once", uses: 88, status: "Expired", expires: "30 Sep 2026" },
         ],
       },
     ],
@@ -237,22 +205,22 @@ export const pages = {
     actions: [{ icon: "eye", label: "Browse rows" }, { icon: "pencil", label: "Edit" }, { icon: "trash", label: "Archive", tone: "danger" }],
     tabs: [
       {
+        key: "catalogue",
         label: "Catalogue",
         columns: [
-          { key: "make", label: "Vehicle", type: "sub", sub: "model" },
-          { key: "year", label: "Year / generation" },
-          { key: "engine", label: "Engine" },
-          { key: "power", label: "Power", type: "num" },
-          { key: "torque", label: "Torque", type: "num" },
-          { key: "gainPower", label: "Gain", type: "num" },
-          { key: "status", label: "Source", type: "status" },
+          { key: "make", label: "Make" },
+          { key: "models", label: "Models", type: "num" },
+          { key: "generations", label: "Generations", type: "num" },
+          { key: "engines", label: "Engines", type: "num" },
+          { key: "stages", label: "Stages", type: "num" },
+          { key: "status", label: "Kind", type: "status" },
         ],
         rows: [
-          { make: "BMW", models: 128, engines: 412, stages: 1088, status: "Licensed" },
-          { make: "Mercedes-Benz", models: 164, engines: 508, stages: 1320, status: "Licensed" },
-          { make: "Volkswagen", models: 96, engines: 344, stages: 902, status: "Licensed" },
-          { make: "Ford", models: 74, engines: 221, stages: 588, status: "Example" },
-          { make: "Toyota", models: 61, engines: 188, stages: 470, status: "Example" },
+          { make: "BMW", models: 128, generations: 46, engines: 412, stages: 1088, status: "Licensed" },
+          { make: "Mercedes-Benz", models: 164, generations: 58, engines: 508, stages: 1320, status: "Licensed" },
+          { make: "Volkswagen", models: 96, generations: 34, engines: 344, stages: 902, status: "Licensed" },
+          { make: "Ford", models: 74, generations: 29, engines: 221, stages: 588, status: "Example" },
+          { make: "Toyota", models: 61, generations: 22, engines: 188, stages: 470, status: "Example" },
         ],
       },
       {
@@ -284,11 +252,17 @@ export const pages = {
           { file: "mini-2026-11.sql", rows: 96, status: "Rejected", when: "24 Nov 2026" },
         ],
       },
+      {
+        key: "tree",
+        label: "Makes & models",
+        columns: [],
+        rows: [],
+      },
     ],
   },
   support: {
     intro: "Support tickets, forwarded jobs and file jobs that stalled across tenants.",
-    primary: { label: "New ticket", icon: "plus" },
+    primary: { label: "New ticket", icon: "plus", to: "/tickets/new" },
     actions: [{ icon: "eye", label: "Open" }, { icon: "refresh", label: "Re-queue" }, { icon: "trash", label: "Close", tone: "danger" }],
     tabs: [
       {

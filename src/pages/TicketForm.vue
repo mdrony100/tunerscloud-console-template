@@ -38,13 +38,13 @@ function save() {
       assignee: form.value.assignee,
       status: form.value.status,
     });
-    router.push(`/tickets/${route.params.id}`);
+    router.push("/support");
     return;
   }
 
   const ticket = addTicket(form.value);
   saved.value = true;
-  router.push(`/tickets/${ticket.id}`);
+  router.push("/support");
 }
 
 const priorities = ["Low", "Normal", "High", "Urgent"];
@@ -54,17 +54,9 @@ const statuses = ["Open", "Waiting", "Resolved", "Closed"];
 
 <template>
   <div class="space-y-3">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 class="text-xl font-semibold text-slate-800">
-          {{ editing ? `Edit ${route.params.id}` : "New ticket" }}
-        </h1>
-        <p class="text-sm text-slate-500">
-          {{ editing ? "Change the routing details, the supplier still sees the same thread." : "Log a ticket on behalf of a supplier and route it to the right person." }}
-        </p>
-      </div>
+    <div class="flex justify-end">
       <RouterLink
-        to="/tickets"
+        to="/support"
         class="btn btn-light"
       >
         <Icon
@@ -119,7 +111,7 @@ const statuses = ["Open", "Waiting", "Resolved", "Closed"];
               <select
                 v-model="form.supplier"
                 class="input"
-              >
+               placeholder="Choose…">
                 <option
                   v-for="supplier in suppliers"
                   :key="supplier"
@@ -132,7 +124,7 @@ const statuses = ["Open", "Waiting", "Resolved", "Closed"];
               <select
                 v-model="form.category"
                 class="input"
-              >
+               placeholder="Choose…">
                 <option
                   v-for="category in categories"
                   :key="category"
@@ -145,7 +137,7 @@ const statuses = ["Open", "Waiting", "Resolved", "Closed"];
               <select
                 v-model="form.priority"
                 class="input"
-              >
+               placeholder="Choose…">
                 <option
                   v-for="priority in priorities"
                   :key="priority"
@@ -158,7 +150,7 @@ const statuses = ["Open", "Waiting", "Resolved", "Closed"];
               <select
                 v-model="form.assignee"
                 class="input"
-              >
+               placeholder="Choose…">
                 <option
                   v-for="person in staff"
                   :key="person"
@@ -168,9 +160,9 @@ const statuses = ["Open", "Waiting", "Resolved", "Closed"];
             </label>
           </div>
         </div>
-        <div class="flex items-center justify-end gap-2 border-t border-black/10 px-4 py-3">
+        <div class="flex items-center justify-end gap-2 border-t border-white/10 px-4 py-3">
           <RouterLink
-            to="/tickets"
+            to="/support"
             class="btn btn-light"
           >
             Cancel
@@ -199,7 +191,7 @@ const statuses = ["Open", "Waiting", "Resolved", "Closed"];
               v-model="form.status"
               class="input"
               :disabled="!editing"
-            >
+             placeholder="Choose…">
               <option
                 v-for="status in statuses"
                 :key="status"

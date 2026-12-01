@@ -31,11 +31,7 @@ function save() {
 
 <template>
   <div class="space-y-3">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 class="text-xl font-semibold text-slate-800">{{ editingId ? "Edit flag" : "New flag" }}</h1>
-        <p class="text-sm text-slate-500">Name the flag, choose who sees it, then set the rollout percentage.</p>
-      </div>
+    <div class="flex justify-end">
       <RouterLink to="/flags" class="btn btn-light"><Icon name="chevron" :size="15" /> Back to flags</RouterLink>
     </div>
 
@@ -50,7 +46,7 @@ function save() {
         </label>
         <label class="block">
           <span class="label">Status</span>
-          <select v-model="form.status" class="input">
+          <select v-model="form.status" class="input" placeholder="Choose a status">
             <option>On</option><option>Beta</option><option>Off</option>
           </select>
         </label>
@@ -60,17 +56,17 @@ function save() {
         </label>
         <label class="block">
           <span class="label">Plans</span>
-          <select v-model="form.plans" class="input">
+          <select v-model="form.plans" class="input" placeholder="Choose plans">
             <option>All</option><option>Workshop</option><option>Group</option><option>Workshop, Group</option><option>Starter</option>
           </select>
         </label>
         <label class="block">
           <span class="label">Suppliers in scope</span>
-          <input v-model.number="form.suppliers" class="input" type="number" min="0">
+          <input v-model.number="form.suppliers" class="input" type="number" min="0" placeholder="0">
         </label>
         <label class="block">
           <span class="label">Rollout %</span>
-          <input v-model="form.rollout" class="input" type="number" min="0" max="100">
+          <input v-model="form.rollout" class="input" type="number" min="0" max="100" placeholder="50">
         </label>
         <label class="block">
           <span class="label">Notes</span>

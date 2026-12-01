@@ -1,6 +1,5 @@
 <script setup>
 import { computed } from "vue";
-import Icon from "../components/Icon.vue";
 import { all as pages } from "../registry.js";
 
 const props = defineProps({ page: { type: String, required: true } });
@@ -8,22 +7,15 @@ const config = computed(() => pages[props.page]);
 
 const tone = (status) => {
   const value = String(status || "").toLowerCase();
-  if (/ok|live|healthy|paid|active|sent|succeeded|verified/.test(value)) return "text-emerald-600 bg-emerald-50 ring-emerald-200";
-  if (/warn|pending|retry|trial|due|scheduled|off|test/.test(value)) return "text-amber-600 bg-amber-50 ring-amber-200";
-  if (/fail|down|stuck|overdue|denied|error|expired/.test(value)) return "text-rose-600 bg-rose-50 ring-rose-200";
-  return "text-slate-600 bg-slate-100 ring-slate-200";
+  if (/ok|live|healthy|paid|active|sent|succeeded|verified/.test(value)) return "text-emerald-200 bg-emerald-950 ring-emerald-800";
+  if (/warn|pending|retry|trial|due|scheduled|off|test/.test(value)) return "text-amber-200 bg-amber-950 ring-amber-800";
+  if (/fail|down|stuck|overdue|denied|error|expired/.test(value)) return "text-rose-200 bg-rose-950 ring-rose-800";
+  return "text-slate-200 bg-white/10 ring-white/15";
 };
 </script>
 
 <template>
   <div class="space-y-4">
-    <div
-      v-if="config.intro"
-      class="text-sm text-slate-500"
-    >
-      {{ config.intro }}
-    </div>
-
     <template
       v-for="(block, index) in config.blocks"
       :key="index"
@@ -35,7 +27,7 @@ const tone = (status) => {
         <div
           v-for="tile in block.items"
           :key="tile.label"
-          class="rounded-lg border border-black/10 bg-white p-4 shadow-sm"
+          class="rounded-lg border border-white/10 bg-[#171c24] p-4 shadow-sm"
         >
           <div class="flex items-start justify-between">
             <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
@@ -47,7 +39,7 @@ const tone = (status) => {
               :class="tone(tile.status)"
             >{{ tile.status }}</span>
           </div>
-          <p class="mt-2 text-2xl font-semibold text-slate-800">
+          <p class="mt-2 text-2xl font-semibold text-white">
             {{ tile.value }}
           </p>
           <p
@@ -61,10 +53,10 @@ const tone = (status) => {
 
       <section
         v-else-if="block.type === 'form'"
-        class="rounded-lg border border-black/10 bg-white shadow-sm"
+        class="rounded-lg border border-white/10 bg-[#171c24] shadow-sm"
       >
-        <header class="flex items-center justify-between border-b border-black/5 px-4 py-3">
-          <h2 class="text-sm font-semibold text-slate-700">
+        <header class="flex items-center justify-between border-b border-white/5 px-4 py-3">
+          <h2 class="text-sm font-semibold text-slate-200">
             {{ block.title }}
           </h2>
           <span
@@ -83,7 +75,8 @@ const tone = (status) => {
             <input
               :value="field.value"
               :type="field.type || 'text'"
-              class="mt-1 w-full rounded-md border border-black/15 bg-slate-50 px-3 py-2 text-sm text-slate-700 focus:border-brand focus:bg-white focus:outline-none"
+              class="input mt-1"
+              :placeholder="field.label || 'Value'"
               readonly
             >
             <span
@@ -92,9 +85,9 @@ const tone = (status) => {
             >{{ field.hint }}</span>
           </label>
         </div>
-        <footer class="flex justify-end gap-2 border-t border-black/5 px-4 py-3">
+        <footer class="flex justify-end gap-2 border-t border-white/5 px-4 py-3">
           <button
-            class="rounded-md border border-black/15 px-3 py-1.5 text-sm text-slate-600"
+            class="rounded-md border border-white/15 px-3 py-1.5 text-sm text-slate-300"
             type="button"
           >
             Test connection
@@ -110,10 +103,10 @@ const tone = (status) => {
 
       <section
         v-else-if="block.type === 'bars'"
-        class="rounded-lg border border-black/10 bg-white shadow-sm"
+        class="rounded-lg border border-white/10 bg-[#171c24] shadow-sm"
       >
-        <header class="border-b border-black/5 px-4 py-3">
-          <h2 class="text-sm font-semibold text-slate-700">
+        <header class="border-b border-white/5 px-4 py-3">
+          <h2 class="text-sm font-semibold text-slate-200">
             {{ block.title }}
           </h2>
         </header>
@@ -123,8 +116,8 @@ const tone = (status) => {
             :key="item.label"
             class="grid grid-cols-[minmax(110px,180px)_1fr_auto] items-center gap-3 text-sm"
           >
-            <span class="text-slate-600">{{ item.label }}</span>
-            <span class="h-2 overflow-hidden rounded-full bg-slate-100">
+            <span class="text-slate-300">{{ item.label }}</span>
+            <span class="h-2 overflow-hidden rounded-full bg-white/10">
               <span
                 class="block h-full rounded-full bg-brand"
                 :style="{ width: Math.round((item.value / block.max) * 100) + '%' }"
@@ -137,17 +130,17 @@ const tone = (status) => {
 
       <section
         v-else-if="block.type === 'table'"
-        class="rounded-lg border border-black/10 bg-white shadow-sm"
+        class="rounded-lg border border-white/10 bg-[#171c24] shadow-sm"
       >
-        <header class="border-b border-black/5 px-4 py-3">
-          <h2 class="text-sm font-semibold text-slate-700">
+        <header class="border-b border-white/5 px-4 py-3">
+          <h2 class="text-sm font-semibold text-slate-200">
             {{ block.title }}
           </h2>
         </header>
         <div class="overflow-x-auto">
           <table class="w-full text-sm">
             <thead>
-              <tr class="bg-slate-50 text-left text-[11px] uppercase tracking-wider text-slate-500">
+              <tr class="bg-white/5 text-left text-[11px] uppercase tracking-wider text-slate-500">
                 <th
                   v-for="column in block.columns"
                   :key="column.key"
@@ -161,12 +154,12 @@ const tone = (status) => {
               <tr
                 v-for="(row, rowIndex) in block.rows"
                 :key="rowIndex"
-                class="border-t border-black/5"
+                class="border-t border-white/5"
               >
                 <td
                   v-for="column in block.columns"
                   :key="column.key"
-                  class="px-4 py-2.5 text-slate-600"
+                  class="px-4 py-2.5 text-slate-300"
                 >
                   <span
                     v-if="column.type === 'status'"
@@ -182,15 +175,5 @@ const tone = (status) => {
       </section>
     </template>
 
-    <p
-      v-if="config.footnote"
-      class="flex items-center gap-2 text-xs text-slate-400"
-    >
-      <Icon
-        name="shield"
-        :size="14"
-      />
-      {{ config.footnote }}
-    </p>
   </div>
 </template>

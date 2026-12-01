@@ -41,12 +41,7 @@ function apply(sign) {
 
 <template>
   <div class="space-y-3">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Billing</p>
-        <h1 class="text-xl font-semibold text-slate-800">{{ wallet ? wallet.dealer : "Wallet not found" }}</h1>
-        <p class="text-sm text-slate-500">Dealer credit balance and ledger for {{ wallet ? wallet.supplier : "this supplier" }}.</p>
-      </div>
+    <div class="flex justify-end">
       <RouterLink to="/wallets" class="btn btn-light"><Icon name="chevron" :size="15" /> Back to wallets</RouterLink>
     </div>
 
@@ -56,12 +51,12 @@ function apply(sign) {
       <div class="grid gap-3 sm:grid-cols-3">
         <div class="card"><div class="card-body p-4">
           <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Balance</p>
-          <p class="mt-1 text-2xl font-semibold text-slate-800">A${{ Number(wallet.balance).toFixed(2) }}</p>
+          <p class="mt-1 text-2xl font-semibold text-white">A${{ Number(wallet.balance).toFixed(2) }}</p>
           <p class="mt-1 text-xs text-slate-500">Credits available to this dealer</p>
         </div></div>
         <div class="card"><div class="card-body p-4">
           <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Used this month</p>
-          <p class="mt-1 text-2xl font-semibold text-slate-800">{{ wallet.used }}</p>
+          <p class="mt-1 text-2xl font-semibold text-white">{{ wallet.used }}</p>
           <p class="mt-1 text-xs text-slate-500">Credits spent on jobs</p>
         </div></div>
         <div class="card"><div class="card-body p-4">
@@ -80,15 +75,15 @@ function apply(sign) {
           </div>
         </div>
         <table class="w-full text-sm">
-          <thead><tr class="border-b border-black/5 text-left text-xs uppercase tracking-wide text-slate-500">
+          <thead><tr class="border-b border-white/5 text-left text-xs uppercase tracking-wide text-slate-500">
             <th class="px-4 py-2">When</th><th class="px-4 py-2">Type</th><th class="px-4 py-2">Note</th><th class="px-4 py-2 text-right">Amount</th>
           </tr></thead>
           <tbody>
-            <tr v-for="entry in history" :key="entry.at" class="border-b border-black/5">
-              <td class="px-4 py-2 text-slate-600">{{ entry.at }}</td>
+            <tr v-for="entry in history" :key="entry.at" class="border-b border-white/5">
+              <td class="px-4 py-2 text-slate-300">{{ entry.at }}</td>
               <td class="px-4 py-2">{{ entry.kind }}</td>
-              <td class="px-4 py-2 text-slate-600">{{ entry.note }}</td>
-              <td class="px-4 py-2 text-right font-medium" :class="entry.amount > 0 ? 'text-emerald-600' : 'text-slate-700'">{{ entry.amount > 0 ? '+' : '' }}A${{ Math.abs(entry.amount).toFixed(2) }}</td>
+              <td class="px-4 py-2 text-slate-300">{{ entry.note }}</td>
+              <td class="px-4 py-2 text-right font-medium" :class="entry.amount > 0 ? 'text-emerald-600' : 'text-slate-200'">{{ entry.amount > 0 ? '+' : '' }}A${{ Math.abs(entry.amount).toFixed(2) }}</td>
             </tr>
           </tbody>
         </table>
@@ -108,7 +103,7 @@ function apply(sign) {
           </label>
           <p class="text-xs text-slate-500">{{ modal === "topup" ? "Adds credits to the dealer wallet straight away." : "Deducts credits from the dealer wallet straight away." }}</p>
         </div>
-        <div class="flex justify-end gap-2 border-t border-black/5 p-3">
+        <div class="flex justify-end gap-2 border-t border-white/5 p-3">
           <button class="btn btn-light" type="button" @click="modal = ''">Cancel</button>
           <button class="btn btn-brand" type="button" @click="apply(modal === 'topup' ? 1 : -1)">
             {{ modal === "topup" ? "Add credits" : "Deduct credits" }}

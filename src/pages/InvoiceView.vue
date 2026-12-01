@@ -15,11 +15,7 @@ function setStatus(status) {
 
 <template>
   <div v-if="invoice" class="space-y-3">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 class="text-xl font-semibold text-slate-800">Invoice {{ invoice.no }}</h1>
-        <p class="text-sm text-slate-500">{{ invoice.supplier }} · issued {{ invoice.issued }} · due {{ invoice.due }}</p>
-      </div>
+    <div class="flex flex-wrap items-center justify-end gap-3">
       <div class="flex flex-wrap gap-2">
         <button class="btn btn-light" type="button" @click="router.push('/invoices')">Back</button>
         <button class="btn btn-light" type="button" @click="setStatus('Paid')">Mark paid</button>
@@ -34,9 +30,9 @@ function setStatus(status) {
       <div class="card lg:col-span-2">
         <div class="card-header"><span class="font-semibold">Summary</span></div>
         <div class="space-y-2 p-4 text-sm">
-          <div class="flex justify-between border-b border-black/5 py-1"><span class="text-slate-500">Supplier</span><span class="font-medium">{{ invoice.supplier }}</span></div>
-          <div class="flex justify-between border-b border-black/5 py-1"><span class="text-slate-500">Amount</span><span class="font-medium">{{ invoice.amount }}</span></div>
-          <div class="flex justify-between border-b border-black/5 py-1"><span class="text-slate-500">Tax</span><span class="font-medium">{{ invoice.tax }}</span></div>
+          <div class="flex justify-between border-b border-white/5 py-1"><span class="text-slate-500">Supplier</span><span class="font-medium">{{ invoice.supplier }}</span></div>
+          <div class="flex justify-between border-b border-white/5 py-1"><span class="text-slate-500">Amount</span><span class="font-medium">{{ invoice.amount }}</span></div>
+          <div class="flex justify-between border-b border-white/5 py-1"><span class="text-slate-500">Tax</span><span class="font-medium">{{ invoice.tax }}</span></div>
           <div class="flex justify-between py-1"><span class="text-slate-500">Status</span><span class="pill pill-green">{{ invoice.status }}</span></div>
         </div>
       </div>
