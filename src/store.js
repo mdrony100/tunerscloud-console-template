@@ -138,3 +138,8 @@ export function removeRecord(key, id) {
 
 records.subscriptions = (allPages.billing?.tabs?.[0]?.rows ?? []).map((row, index) => ({ ...row, id: `sub-${index + 1}` }));
 records.coupons = (allPages.coupons?.tabs?.[0]?.rows ?? []).map((row, index) => ({ ...row, id: row.code ?? `coupon-${index + 1}` }));
+
+const txRows = (allPages.transactions?.tabs ?? []).flatMap((tab) => tab.rows ?? []);
+records.transactions = txRows
+  .filter((row, index) => txRows.findIndex((other) => other.ref === row.ref) === index)
+  .map((row) => ({ ...row, id: row.ref }));

@@ -7,6 +7,7 @@ import Plans from "./pages/Plans.vue";
 import Settings from "./pages/Settings.vue";
 import RecordForm from "./pages/RecordForm.vue";
 import Gateways from "./pages/Gateways.vue";
+import TransactionView from "./pages/TransactionView.vue";
 import InvoiceView from "./pages/InvoiceView.vue";
 
 export default [
@@ -39,6 +40,7 @@ export default [
   { path: "/invoices/:id/edit", component: RecordForm, props: { page: "invoices" }, meta: { title: "Edit invoice", kicker: "Billing" } },
   { path: "/invoices/:id", component: InvoiceView, meta: { title: "Invoice", kicker: "Billing" } },
   { path: "/invoices", component: TablePage, props: { page: "invoices" }, meta: { title: "Invoices", kicker: "Billing" } },
+  { path: "/transactions/:ref", component: TransactionView, meta: { title: "Transaction", kicker: "Billing" } },
   { path: "/transactions", component: TablePage, props: { page: "transactions" }, meta: { title: "Transactions", kicker: "Billing" } },
   { path: "/coupons", component: TablePage, props: { page: "coupons" }, meta: { title: "Coupons & promotions", kicker: "Billing" } },
   { path: "/announcements", component: TablePage, props: { page: "announcements" }, meta: { title: "Announcements", kicker: "Messaging" } },

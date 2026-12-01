@@ -10,7 +10,7 @@ const props = defineProps({
   perPage: { type: Number, default: 8 },
 });
 
-const emit = defineEmits(["action", "open"]);
+const emit = defineEmits(["action", "open", "primary"]);
 const q = ref("");
 const status = ref("all");
 const page = ref(1);
@@ -76,7 +76,7 @@ function pill(value) {
       <RouterLink v-if="primary && primary.to" :to="primary.to" class="btn btn-brand">
         <Icon :name="primary.icon" :size="15" /> {{ primary.label }}
       </RouterLink>
-      <button v-else-if="primary" class="btn btn-brand" type="button">
+      <button v-else-if="primary" class="btn btn-brand" type="button" @click="emit('primary')">
         <Icon :name="primary.icon" :size="15" /> {{ primary.label }}
       </button>
     </div>

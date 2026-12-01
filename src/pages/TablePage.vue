@@ -11,6 +11,7 @@ const router = useRouter();
 const config = computed(() => pages[props.page]);
 const active = ref(0);
 const isTickets = computed(() => props.page === "tickets");
+const isTx = computed(() => props.page === "transactions");
 const managed = computed(() => RECORD_PAGES.includes(props.page));
 const isBilling = computed(() => props.page === "billing");
 const billingKey = computed(() => {
@@ -23,6 +24,7 @@ const billingKey = computed(() => {
 
 const rows = computed(() => {
   if (isTickets.value) return tickets;
+  if (isTx.value) return rowsFor("transactions");
   if (isBilling.value && billingKey.value) return rowsFor(billingKey.value);
   if (managed.value) return rowsFor(props.page);
   return config.value.tabs[active.value].rows;
@@ -30,6 +32,7 @@ const rows = computed(() => {
 
 const primary = computed(() => {
   if (isTickets.value) return { label: "New ticket", icon: "plus", to: "/tickets/new" };
+  if (isTx.value) return { label: "Export CSV", icon: "download", action: "export" };
   if (managed.value) return { label: `New ${forms[props.page].title}`, icon: "plus", to: `/${props.page}/new` };
   if (isBilling.value) {
     if (billingKey.value === "subscriptions") return { label: "New subscription", icon: "plus", to: "/billing/subscriptions/new" };
@@ -39,8 +42,32 @@ const primary = computed(() => {
   return config.value.primary;
 });
 
+function exportCsv() {
+  const list = rows.value ?? [];
+  const cols = config.value.tabs[active.value].columns.map((col) => col.key);
+  const head = cols.join(",");
+  const body = list
+    .map((row) => cols.map((key) => `"${String(row[key] ?? "").replace(/"/g, '""')}"`).join(","))
+    .join("\n");
+  const blob = new Blob([`${head}\n${body}`], { type: "text/csv;charset=utf-8" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `${props.page}.csv`;
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+function onPrimary() {
+  if (isTx.value) exportCsv();
+}
+
 function onAction({ row, action }) {
   const id = row.id || row.ref || row.no;
+  if (isTx.value) {
+    if (action.icon === "refresh") return saveRecord("transactions", id, { status: "Retrying" });
+    if (action.icon === "download") return router.push({ path: `/transactions/${encodeURIComponent(id)}`, query: { print: "1" } });
+    return router.push(`/transactions/${encodeURIComponent(id)}`);
+  }
   if (isTickets.value) {
     if (action.icon === "eye") router.push(`/tickets/${id}`);
     else if (action.icon === "pencil") router.push(`/tickets/${id}/edit`);
@@ -95,6 +122,7 @@ watch(config, () => (active.value = 0));
       :actions="config.actions"
       :primary="primary"
       @action="onAction"
+      @primary="onPrimary"
       @open="openRow"
     />
   </div>
