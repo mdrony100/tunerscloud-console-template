@@ -10,6 +10,7 @@ const props = defineProps({
   perPage: { type: Number, default: 8 },
 });
 
+const emit = defineEmits(["action"]);
 const q = ref("");
 const status = ref("all");
 const page = ref(1);
@@ -72,7 +73,10 @@ function pill(value) {
         <button class="btn btn-light" type="button"><Icon name="filter" :size="15" /> Filters</button>
         <button class="btn btn-light" type="button"><Icon name="download" :size="15" /> Export</button>
       </div>
-      <button v-if="primary" class="btn btn-brand" type="button">
+      <RouterLink v-if="primary && primary.to" :to="primary.to" class="btn btn-brand">
+        <Icon :name="primary.icon" :size="15" /> {{ primary.label }}
+      </RouterLink>
+      <button v-else-if="primary" class="btn btn-brand" type="button">
         <Icon :name="primary.icon" :size="15" /> {{ primary.label }}
       </button>
     </div>
@@ -100,6 +104,7 @@ function pill(value) {
               <div class="flex items-center justify-end gap-0.5">
                 <button
                   v-for="action in actions"
+                  @click="emit('action', { row, action })"
                   :key="action.label"
                   class="icon-btn"
                   :class="{ 'is-danger': action.tone === 'danger' }"

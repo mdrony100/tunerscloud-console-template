@@ -2,10 +2,25 @@
 import { computed, ref, watch } from "vue";
 import DataTable from "../components/DataTable.vue";
 import { all as pages } from "../registry.js";
+import { useRouter } from "vue-router";
+import { removeTicket, tickets } from "../store.js";
+
+const router = useRouter();
+const isTickets = computed(() => props.page === "tickets");
 
 const props = defineProps({ page: { type: String, required: true } });
 const config = computed(() => pages[props.page]);
 const active = ref(0);
+const liveRows = computed(() => (isTickets.value ? tickets : pages[props.page].tabs[active.value].rows));
+const primary = computed(() => (isTickets.value ? { label: "New ticket", icon: "plus", to: "/tickets/new" } : pages[props.page].primary));
+
+function onAction({ row, action }) {
+  if (!isTickets.value) return;
+  const id = row.id || row.ref;
+  if (action.icon === "eye") router.push(`/tickets/${id}`);
+  else if (action.icon === "pencil") router.push(`/tickets/${id}/edit`);
+  else if (action.icon === "trash") removeTicket(id);
+}
 
 watch(config, () => (active.value = 0));
 </script>
@@ -30,9 +45,10 @@ watch(config, () => (active.value = 0));
 
     <DataTable
       :columns="config.tabs[active].columns"
-      :rows="config.tabs[active].rows"
+      :rows="liveRows"
       :actions="config.actions"
-      :primary="config.primary"
+      :primary="primary"
+      @action="onAction"
     />
   </div>
 </template>

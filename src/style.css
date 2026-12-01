@@ -129,3 +129,9 @@ body { font-family: var(--font-sans); color: #212529; }
 }
 .table tbody tr:hover { background: #f8f9fa; }
 .table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.btn-sm { padding: 4px 8px; font-size: 12px; }
+.btn-danger { background: #dc3545; color: #fff; border-color: #dc3545; }
+.btn-danger:hover { background: #bb2d3b; }
+.label { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: #6b7280; }
+.btn[disabled] { opacity: .55; cursor: not-allowed; }

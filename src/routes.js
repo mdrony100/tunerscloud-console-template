@@ -1,6 +1,8 @@
 import Dashboard from "./pages/Dashboard.vue";
 import TablePage from "./pages/TablePage.vue";
 import PanelPage from "./pages/PanelPage.vue";
+import TicketForm from "./pages/TicketForm.vue";
+import TicketView from "./pages/TicketView.vue";
 import Plans from "./pages/Plans.vue";
 import Settings from "./pages/Settings.vue";
 
@@ -21,6 +23,9 @@ export default [
   { path: "/coupons", component: TablePage, props: { page: "coupons" }, meta: { title: "Coupons & promotions", kicker: "Billing" } },
   { path: "/announcements", component: TablePage, props: { page: "announcements" }, meta: { title: "Announcements", kicker: "Messaging" } },
   { path: "/backups", component: TablePage, props: { page: "backups" }, meta: { title: "Backups & logs", kicker: "System" } },
+  { path: "/tickets/new", component: TicketForm, meta: { title: "New ticket", kicker: "Suppliers" } },
+  { path: "/tickets/:id/edit", component: TicketForm, meta: { title: "Edit ticket", kicker: "Suppliers" } },
+  { path: "/tickets/:id", component: TicketView, meta: { title: "Ticket", kicker: "Suppliers" } },
   { path: "/tickets", component: TablePage, props: { page: "tickets" }, meta: { title: "Support tickets", kicker: "Suppliers" } },
   { path: "/gateways", component: PanelPage, props: { page: "gateways" }, meta: { title: "Payment gateways", kicker: "Billing" } },
   { path: "/email", component: PanelPage, props: { page: "email" }, meta: { title: "Email settings", kicker: "Messaging" } },
