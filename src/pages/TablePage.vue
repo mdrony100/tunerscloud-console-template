@@ -13,6 +13,18 @@ const active = ref(0);
 const isTickets = computed(() => props.page === "tickets");
 const isTx = computed(() => props.page === "transactions");
 const managed = computed(() => RECORD_PAGES.includes(props.page));
+const isCoupons = computed(() => props.page === "coupons");
+const toast = ref("");
+function flash(message) {
+  toast.value = message;
+  window.setTimeout(() => (toast.value = ""), 2200);
+}
+function duplicate(row) {
+  const base = String(row.code || "coupon").replace(/-COPY$/, "");
+  const copy = { ...row, id: base + "-COPY", code: base + "-COPY", uses: 0, status: "Draft" };
+  saveRecord("coupons", null, copy);
+  flash(copy.code + " created as a copy");
+}
 const isBilling = computed(() => props.page === "billing");
 const billingKey = computed(() => {
   if (!isBilling.value) return null;
@@ -27,6 +39,7 @@ const rows = computed(() => {
   if (isTx.value) return rowsFor("transactions");
   if (isBilling.value && billingKey.value) return rowsFor(billingKey.value);
   if (managed.value) return rowsFor(props.page);
+  if (isCoupons.value) return active.value === 0 ? rowsFor("coupons") : config.value.tabs[active.value].rows;
   return config.value.tabs[active.value].rows;
 });
 
@@ -34,6 +47,7 @@ const primary = computed(() => {
   if (isTickets.value) return { label: "New ticket", icon: "plus", to: "/tickets/new" };
   if (isTx.value) return { label: "Export CSV", icon: "download", action: "export" };
   if (managed.value) return { label: `New ${forms[props.page].title}`, icon: "plus", to: `/${props.page}/new` };
+  if (isCoupons.value) return { label: "New coupon", icon: "plus", to: "/billing/coupons/new" };
   if (isBilling.value) {
     if (billingKey.value === "subscriptions") return { label: "New subscription", icon: "plus", to: "/billing/subscriptions/new" };
     if (billingKey.value === "coupons") return { label: "New coupon", icon: "plus", to: "/billing/coupons/new" };
@@ -83,6 +97,16 @@ function onAction({ row, action }) {
     if (active.value === 2) return saveRecord("subscriptions", id, { status: "Retrying" });
     return;
   }
+  if (isCoupons.value) {
+    const code = row.id || row.code;
+    if (action.icon === "copy") return duplicate(row);
+    if (action.icon === "trash") {
+      removeRecord("coupons", code);
+      flash(code + " removed");
+      return;
+    }
+    return router.push("/billing/coupons/" + encodeURIComponent(code) + "/edit");
+  }
   if (!managed.value) return;
   if (props.page === "invoices") {
     if (action.icon === "trash") return removeRecord("invoices", id);
@@ -125,5 +149,12 @@ watch(config, () => (active.value = 0));
       @primary="onPrimary"
       @open="openRow"
     />
+
+    <div
+      v-if="toast"
+      class="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-lg bg-[#343a40] px-4 py-2 text-sm text-white shadow-lg"
+    >
+      {{ toast }}
+    </div>
   </div>
 </template>

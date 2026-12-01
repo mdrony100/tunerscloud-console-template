@@ -124,7 +124,7 @@ export function saveRecord(key, id, data) {
     if (index >= 0) list[index] = { ...list[index], ...data };
     return String(id);
   }
-  const next = data.slug || data.email || data.title || `new-${list.length + 1}`;
+  const next = data.id || data.slug || data.email || data.code || data.title || `new-${list.length + 1}`;
   const clean = String(next).toLowerCase().replace(/[^a-z0-9]+/g, "-");
   list.unshift({ ...data, id: clean });
   return clean;
