@@ -97,3 +97,41 @@ export const suppliers = [
 ];
 
 export const staff = ["Rony Mia", "Zen El-Kabbout", "Ash Patel"];
+
+import { reactive as reactiveRecords } from "vue";
+import { all as allPages } from "./registry.js";
+
+export const RECORD_PAGES = ["suppliers", "dealers", "leads", "onboarding", "changelog"];
+export const records = reactiveRecords({});
+
+for (const key of RECORD_PAGES) {
+  const seed = allPages[key]?.tabs?.[0]?.rows ?? [];
+  records[key] = seed.map((row) => ({ ...row, id: row.id ?? row.slug ?? row.email ?? row.ref ?? row.title }));
+}
+
+export function rowsFor(key) {
+  return records[key] ?? [];
+}
+
+export function findRecord(key, id) {
+  return (records[key] ?? []).find((row) => String(row.id) === String(id)) ?? null;
+}
+
+export function saveRecord(key, id, data) {
+  const list = records[key] ?? (records[key] = []);
+  if (id) {
+    const index = list.findIndex((row) => String(row.id) === String(id));
+    if (index >= 0) list[index] = { ...list[index], ...data };
+    return String(id);
+  }
+  const next = data.slug || data.email || data.title || `new-${list.length + 1}`;
+  const clean = String(next).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  list.unshift({ ...data, id: clean });
+  return clean;
+}
+
+export function removeRecord(key, id) {
+  const list = records[key] ?? [];
+  const index = list.findIndex((row) => String(row.id) === String(id));
+  if (index >= 0) list.splice(index, 1);
+}

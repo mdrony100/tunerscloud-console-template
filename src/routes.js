@@ -5,9 +5,20 @@ import TicketForm from "./pages/TicketForm.vue";
 import TicketView from "./pages/TicketView.vue";
 import Plans from "./pages/Plans.vue";
 import Settings from "./pages/Settings.vue";
+import RecordForm from "./pages/RecordForm.vue";
 
 export default [
   { path: "/", redirect: "/dashboard" },
+  { path: "/suppliers/new", component: RecordForm, props: { page: "suppliers" }, meta: { title: "New suppliers", kicker: "Tenants" } },
+  { path: "/suppliers/:id/edit", component: RecordForm, props: { page: "suppliers" }, meta: { title: "Edit suppliers", kicker: "Tenants" } },
+  { path: "/dealers/new", component: RecordForm, props: { page: "dealers" }, meta: { title: "New dealers", kicker: "Tenants" } },
+  { path: "/dealers/:id/edit", component: RecordForm, props: { page: "dealers" }, meta: { title: "Edit dealers", kicker: "Tenants" } },
+  { path: "/leads/new", component: RecordForm, props: { page: "leads" }, meta: { title: "New leads & sign-ups", kicker: "Growth" } },
+  { path: "/leads/:id/edit", component: RecordForm, props: { page: "leads" }, meta: { title: "Edit leads & sign-ups", kicker: "Growth" } },
+  { path: "/onboarding/new", component: RecordForm, props: { page: "onboarding" }, meta: { title: "New onboarding", kicker: "Growth" } },
+  { path: "/onboarding/:id/edit", component: RecordForm, props: { page: "onboarding" }, meta: { title: "Edit onboarding", kicker: "Growth" } },
+  { path: "/changelog/new", component: RecordForm, props: { page: "changelog" }, meta: { title: "New changelog & roadmap", kicker: "Growth" } },
+  { path: "/changelog/:id/edit", component: RecordForm, props: { page: "changelog" }, meta: { title: "Edit changelog & roadmap", kicker: "Growth" } },
   { path: "/dashboard", component: Dashboard, meta: { title: "Dashboard", kicker: "Overview" } },
   { path: "/suppliers", component: TablePage, props: { page: "suppliers" }, meta: { title: "Suppliers", kicker: "Tenants" } },
   { path: "/dealers", component: TablePage, props: { page: "dealers" }, meta: { title: "Dealers", kicker: "Tenants" } },
