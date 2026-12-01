@@ -1,8 +1,8 @@
 import Dashboard from "./pages/Dashboard.vue";
 import TablePage from "./pages/TablePage.vue";
+import PanelPage from "./pages/PanelPage.vue";
 import Plans from "./pages/Plans.vue";
 import Settings from "./pages/Settings.vue";
-import PanelPage from "./pages/PanelPage.vue";
 
 export default [
   { path: "/", redirect: "/dashboard" },
@@ -28,4 +28,14 @@ export default [
   { path: "/health", component: PanelPage, props: { page: "health" }, meta: { title: "Server & health", kicker: "System" } },
   { path: "/reports", component: PanelPage, props: { page: "reports" }, meta: { title: "Reports & analytics", kicker: "Overview" } },
   { path: "/settings", component: Settings, meta: { title: "Settings & staff", kicker: "Operations" } },
+  { path: "/leads", component: TablePage, props: { page: "leads" }, meta: { title: "Leads & sign-ups", kicker: "Growth" } },
+  { path: "/onboarding", component: TablePage, props: { page: "onboarding" }, meta: { title: "Onboarding", kicker: "Growth" } },
+  { path: "/catalogue", component: TablePage, props: { page: "catalogue" }, meta: { title: "File services catalogue", kicker: "Platform" } },
+  { path: "/wallets", component: TablePage, props: { page: "wallets" }, meta: { title: "Credits & wallets", kicker: "Billing" } },
+  { path: "/security", component: PanelPage, props: { page: "security" }, meta: { title: "Security", kicker: "System" } },
+  { path: "/integrations", component: PanelPage, props: { page: "integrations" }, meta: { title: "API & integrations", kicker: "Platform" } },
+  { path: "/legal", component: TablePage, props: { page: "legal" }, meta: { title: "Legal & pages", kicker: "System" } },
+  { path: "/localisation", component: TablePage, props: { page: "localisation" }, meta: { title: "Languages & currencies", kicker: "System" } },
+  { path: "/flags", component: TablePage, props: { page: "flags" }, meta: { title: "Feature flags", kicker: "Platform" } },
+  { path: "/roadmap", component: TablePage, props: { page: "roadmap" }, meta: { title: "Changelog & roadmap", kicker: "Growth" } },
 ];

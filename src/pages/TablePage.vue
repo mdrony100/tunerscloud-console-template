@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, watch } from "vue";
 import DataTable from "../components/DataTable.vue";
-import { pages } from "../data.js";
+import { all as pages } from "../registry.js";
 
 const props = defineProps({ page: { type: String, required: true } });
 const config = computed(() => pages[props.page]);
