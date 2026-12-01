@@ -74,9 +74,9 @@ function edit(row) { router.push(`/vehicle-data/${active.value}/${row.id}/edit`)
             <tr>
               <th>{{ labels[active] }}</th>
               <th v-if="active !== 'makes'">Path</th>
-              <th v-if="active === 'engines'">Power</th>
-              <th v-if="active === 'engines'">Torque</th>
-              <th v-if="active === 'engines'">Gain</th>
+              <th v-if="active === 'engines'">Stock</th>
+              <th v-if="active === 'engines'">Stage 1</th>
+              <th v-if="active === 'engines'">Stage 2</th>
               <th v-if="active !== 'engines'">Children</th>
               <th>Status</th>
               <th class="text-right">Actions</th>
@@ -86,9 +86,9 @@ function edit(row) { router.push(`/vehicle-data/${active.value}/${row.id}/edit`)
             <tr v-for="row in rows" :key="row.id">
               <td class="font-medium text-slate-800">{{ row.name }}</td>
               <td v-if="active !== 'makes'" class="text-slate-500">{{ path(row) }}</td>
-              <td v-if="active === 'engines'">{{ row.power }} hp</td>
-              <td v-if="active === 'engines'">{{ row.torque }} Nm</td>
-              <td v-if="active === 'engines'">+{{ row.gainPower }} hp / +{{ row.gainTorque }} Nm</td>
+              <td v-if="active === 'engines'">{{ row.stockPower }} hp / {{ row.stockTorque }} Nm</td>
+              <td v-if="active === 'engines'">{{ row.stage1?.power }} hp / {{ row.stage1?.torque }} Nm <span class="text-slate-500">(+{{ row.stage1?.gainPower }} / +{{ row.stage1?.gainTorque }})</span></td>
+              <td v-if="active === 'engines'">{{ row.stage2?.power }} hp / {{ row.stage2?.torque }} Nm <span class="text-slate-500">(+{{ row.stage2?.gainPower }} / +{{ row.stage2?.gainTorque }})</span></td>
               <td v-if="active !== 'engines'" class="text-slate-600">{{ childCount(active, row.id) }}</td>
               <td><span class="pill" :class="row.status === 'Archived' ? 'pill-red' : 'pill-green'">{{ row.status }}</span></td>
               <td class="text-right">

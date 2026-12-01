@@ -100,7 +100,7 @@ export const staff = ["Rony Mia", "Zen El-Kabbout", "Ash Patel"];
 
 import { reactive as reactiveRecords } from "vue";
 import { all as allPages } from "./registry.js";
-import { flatten } from "./vehicle-catalogue.js";
+import { tree, makeName, modelName, yearName } from "./hierarchy.js";
 
 export const RECORD_PAGES = ["suppliers", "dealers", "leads", "onboarding", "changelog", "invoices"];
 export const records = reactiveRecords({});
@@ -155,12 +155,17 @@ records.widgets = (allPages.widgets?.tabs?.[0]?.rows ?? []).map((row, index) => 
   id: `${String(row.name).toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${index + 1}`,
 }));
 
-records.vehicles = (allPages.vehicleData?.tabs?.[0]?.rows ?? []).map((row) => ({
-  ...row,
-  id: String(row.make).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
-}));
-
-records.vehicles = flatten().map((row) => ({
-  ...row,
-  id: `${row.make}-${row.model}-${row.year}-${row.engine}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+records.vehicles = tree.engines.map((row) => ({
+  id: `${makeName(row.makeId)}-${modelName(row.modelId)}-${yearName(row.yearId)}-${row.name}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+  make: makeName(row.makeId),
+  model: modelName(row.modelId),
+  year: yearName(row.yearId),
+  engine: row.name,
+  power: row.stage1.power,
+  torque: row.stage1.torque,
+  gainPower: row.stage1.gainPower,
+  gainTorque: row.stage1.gainTorque,
+  stage1: row.stage1,
+  stage2: row.stage2,
+  status: row.status,
 }));

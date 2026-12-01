@@ -21,16 +21,30 @@ export function seedTree() {
         const yearId = `${modelId}--${slug(year)}`;
         tree.years.push({ id: yearId, makeId, modelId, name: year });
         for (const [engine, figures] of Object.entries(engines)) {
+          const s1Power = figures.tunedPower;
+          const s1Torque = figures.tunedTorque;
+          const s2Power = s1Power + Math.round(figures.power * 0.12);
+          const s2Torque = s1Torque + Math.round(figures.torque * 0.08);
           tree.engines.push({
             id: `${yearId}--${slug(engine)}`,
             makeId,
             modelId,
             yearId,
             name: engine,
-            power: figures.power,
-            torque: figures.torque,
-            gainPower: figures.tunedPower - figures.power,
-            gainTorque: figures.tunedTorque - figures.torque,
+            stockPower: figures.power,
+            stockTorque: figures.torque,
+            stage1: {
+              power: s1Power,
+              torque: s1Torque,
+              gainPower: s1Power - figures.power,
+              gainTorque: s1Torque - figures.torque,
+            },
+            stage2: {
+              power: s2Power,
+              torque: s2Torque,
+              gainPower: s2Power - figures.power,
+              gainTorque: s2Torque - figures.torque,
+            },
             status: "Licensed",
           });
         }
